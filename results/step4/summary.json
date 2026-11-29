@@ -1,0 +1,173 @@
+{
+  "peak_fits": {
+    "Pb212 239": {
+      "true_keV": 238.632,
+      "samples": "A+B+C",
+      "S": 2176.7,
+      "S_err": 53.9,
+      "mu_keV": 238.648,
+      "mu_err": 0.024,
+      "mu_minus_true_keV": 0.016,
+      "sigma_keV": 0.842,
+      "sigma_err": 0.031,
+      "fit_statistic": 220.4,
+      "n_dof": 45,
+      "p_value": 0.0
+    },
+    "Tl208 583": {
+      "true_keV": 583.187,
+      "samples": "A+B+C",
+      "S": 1022.7,
+      "S_err": 34.1,
+      "mu_keV": 583.133,
+      "mu_err": 0.051,
+      "mu_minus_true_keV": -0.054,
+      "sigma_keV": 1.406,
+      "sigma_err": 0.048,
+      "fit_statistic": 99.8,
+      "n_dof": 45,
+      "p_value": 0.0
+    },
+    "Bi212 727": {
+      "true_keV": 727.33,
+      "samples": "A+B+C",
+      "S": 218.1,
+      "S_err": 16.8,
+      "mu_keV": 727.078,
+      "mu_err": 0.147,
+      "mu_minus_true_keV": -0.252,
+      "sigma_keV": 1.744,
+      "sigma_err": 0.137,
+      "fit_statistic": 60.7,
+      "n_dof": 45,
+      "p_value": 0.0588
+    },
+    "Tl208 861": {
+      "true_keV": 860.557,
+      "samples": "A+B+C",
+      "S": 108.1,
+      "S_err": 12.0,
+      "mu_keV": 860.528,
+      "mu_err": 0.166,
+      "mu_minus_true_keV": -0.029,
+      "sigma_keV": 1.331,
+      "sigma_err": 0.165,
+      "fit_statistic": 68.4,
+      "n_dof": 45,
+      "p_value": 0.0138
+    },
+    "DEP 1592": {
+      "true_keV": 1592.513,
+      "samples": "A",
+      "S": 61.4,
+      "S_err": 9.8,
+      "mu_keV": 1592.024,
+      "mu_err": 0.499,
+      "mu_minus_true_keV": -0.489,
+      "sigma_keV": 2.987,
+      "sigma_err": 0.523,
+      "fit_statistic": 50.1,
+      "n_dof": 45,
+      "p_value": 0.2782
+    },
+    "SEP 2103": {
+      "true_keV": 2103.512,
+      "samples": "B",
+      "S": 104.1,
+      "S_err": 16.2,
+      "mu_keV": 2103.945,
+      "mu_err": 0.644,
+      "mu_minus_true_keV": 0.433,
+      "sigma_keV": 4.601,
+      "sigma_err": 0.872,
+      "fit_statistic": 55.1,
+      "n_dof": 45,
+      "p_value": 0.1434
+    },
+    "Tl208 2614": {
+      "true_keV": 2614.511,
+      "samples": "A+B+C",
+      "S": 1189.2,
+      "S_err": 45.0,
+      "mu_keV": 2613.516,
+      "mu_err": 0.187,
+      "mu_minus_true_keV": -0.995,
+      "sigma_keV": 5.11,
+      "sigma_err": 0.213,
+      "fit_statistic": 109.7,
+      "n_dof": 45,
+      "p_value": 0.0
+    }
+  },
+  "energy_scale": {
+    "model": "mu_fit - E_true = p0 + p1 * (E_true - 2039)",
+    "p0_keV": -0.615,
+    "p0_err": 0.116,
+    "p1": -0.000356,
+    "p1_err": 6.8e-05,
+    "chi2": 6.02,
+    "n_dof": 5,
+    "p_value": 0.3042
+  },
+  "resolution": {
+    "linear": {
+      "a": 0.41935,
+      "b": 0.001709,
+      "chi2": 13.8,
+      "n_dof": 5,
+      "p_value": 0.0169,
+      "sigma_2039_keV": 3.905,
+      "sigma_2039_err": 0.127
+    },
+    "sqrt": {
+      "a": -0.59726,
+      "b": 0.005228,
+      "chi2": 79.61,
+      "n_dof": 5,
+      "p_value": 0.0,
+      "sigma_2039_keV": 3.172,
+      "sigma_2039_err": 0.091
+    },
+    "chosen": "linear"
+  },
+  "signal_pdf": {
+    "mu_2039_keV": 2038.385,
+    "mu_2039_err": 0.116,
+    "sigma_2039_keV": 3.905,
+    "sigma_2039_err": 0.127,
+    "formula": "Gauss(E; mu_2039, sigma_2039); expected events in a bin = N * [CDF(right edge) - CDF(left edge)]",
+    "mu_2039_syst": 0.132,
+    "sigma_2039_syst": 0.581
+  },
+  "peak_windows_for_steps_2_3": {
+    "DEP 1592": {
+      "mu_keV": 1592.02,
+      "sigma_keV": 2.99,
+      "low_keV": 1586.05,
+      "high_keV": 1598.0
+    },
+    "SEP 2103": {
+      "mu_keV": 2103.94,
+      "sigma_keV": 4.6,
+      "low_keV": 2094.74,
+      "high_keV": 2113.15
+    }
+  },
+  "window_check": {
+    "plus_minus_15_keV": {
+      "mu_2039_keV": 2038.571,
+      "sigma_2039_keV": 3.195,
+      "sigma_2614_keV": 3.745
+    },
+    "plus_minus_25_keV": {
+      "mu_2039_keV": 2038.385,
+      "sigma_2039_keV": 3.905,
+      "sigma_2614_keV": 5.11
+    },
+    "plus_minus_40_keV": {
+      "mu_2039_keV": 2038.306,
+      "sigma_2039_keV": 4.356,
+      "sigma_2614_keV": 6.008
+    }
+  }
+}
