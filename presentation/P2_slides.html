@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DSC 291 Final – The score cut: TPR, FPR and ROC (Person 2)</title>
+<!-- Person 2 slides (steps 2 and 3). Same style as P1_slides.html. Figures load from ../results/; speaker notes are in each <aside> and in P2_script.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+* { margin: 0 }
+@page { size: 1920px 1080px; margin: 0 }
+body { font: 32px/1.2 sans-serif; background: #555 }
+body > section { width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; position: relative; page-break-after: always; break-after: page }
+aside { display: none }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+body { font-family: 'Inter', Arial, sans-serif; color: #14213D; }
+
+section {
+  background: #F7F6F2;
+  color: #14213D;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; }
+h1 { font-size: 96px; line-height: 1.05; }
+h2 { font-size: 64px; line-height: 1.1; margin-top: 12px; }
+h3 { font-size: 44px; line-height: 1.15; }
+
+.eyebrow { font-size: 24px; font-weight: 600; color: #B4491F; letter-spacing: 2px; }
+.lede { font-size: 32px; line-height: 1.4; color: #4A5568; }
+.body { font-size: 32px; line-height: 1.4; color: #14213D; }
+.note { font-size: 24px; line-height: 1.4; color: #4A5568; }
+
+/* Cover */
+.cover { background: #14213D; color: #F7F6F2; justify-content: center; }
+.cover .eyebrow { color: #E8875C; }
+.cover h1 { color: #F7F6F2; width: 1500px; margin-top: 24px; }
+.cover .lede { color: #C9D3E3; margin-top: 40px; }
+.cover .note { color: #C9D3E3; margin-top: 16px; }
+
+/* Card rows */
+.cards { display: flex; gap: 32px; margin-top: 56px; }
+.card { flex: 1; background: #ECEAE3; padding: 40px; border-radius: 16px; border-top: 6px solid #B4491F; display: flex; flex-direction: column; gap: 16px; }
+.card .body { font-size: 30px; }
+.closing { margin-top: 56px; }
+
+/* Figure + side column */
+.row { display: flex; gap: 54px; margin-top: 48px; align-items: flex-start; }
+.side { display: flex; flex-direction: column; gap: 24px; }
+.figure { display: flex; flex-direction: column; gap: 16px; }
+.figure img { object-fit: contain; background: #FFFFFF; border-radius: 8px; }
+
+/* Stat cards */
+.stat { background: #ECEAE3; padding: 32px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
+.stat .label { font-size: 24px; font-weight: 600; color: #B4491F; }
+.stat .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: #14213D; }
+.stat .note { color: #4A5568; }
+
+/* Tables */
+table { font-size: 28px; color: #14213D; width: 100%; }
+.side table { font-size: 28px; }
+
+/* Hand-off statement slide */
+.handoff { background: #B4491F; color: #F7F6F2; }
+.handoff .eyebrow { color: #FBE3D6; }
+.handoff h2 { color: #F7F6F2; }
+.handoff .cards { margin-top: 72px; }
+.handoff .card { background: #9A3D19; border-top: 6px solid #F7F6F2; }
+.handoff .card h3 { color: #F7F6F2; }
+.handoff .card .body { color: #FBE3D6; }
+.formula { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 600; background: #ECEAE3; border-radius: 16px; padding: 32px 48px; align-self: flex-start; }
+td.num, th.num { text-align: right }
+</style></head>
+<body>
+<section id="cover" class="cover">
+<p class="eyebrow">DSC 291 FINAL PROJECT · PART 2 OF 4</p>
+<h1>How well does our score cut work?</h1>
+<p class="lede">Steps 2 and 3: true positive rate, false positive rate and the ROC curve</p>
+<p class="note">[Presenter name] · Majorana Demonstrator neutrinoless double-beta decay search</p>
+<aside>[About 10 seconds]
+
+Thanks, [Person 1]. I’m [name]. I’ll cover steps 2 and 3: we choose a score cut, then measure how much signal it keeps and how much background it lets through, using the two peaks you just saw.</aside>
+</section>
+
+<section id="cut">
+<p class="eyebrow">STEP 2 · THE CUT</p>
+<h2>Keep events with score &gt; 0.5</h2>
+<div class="cards">
+<div class="card"><h3>The threshold</h3><p class="body">t = 0.5, the standard default cut. Other thresholds are compared on the ROC curve.</p></div>
+<div class="card"><h3>TPR</h3><p class="body">Share of single-site events that pass. Measured on the 1592 keV peak in A. It becomes the signal efficiency in step 6.</p></div>
+<div class="card"><h3>FPR</h3><p class="body">Share of multi-site events that pass. Measured on the 2103 keV peak in B.</p></div>
+</div>
+<p class="lede closing">Real data has no labels, so we measure on peaks whose event type we know.</p>
+<aside>[About 40 seconds]
+
+Our classifier gives every event a score, and we keep events with a score above a threshold. We use 0.5, the default cut in Lecture 3 and homework 2. The lectures give no rule for choosing a different one, so we kept it, and the ROC curve later shows it sits in a good spot.
+
+Then we need two numbers. The true positive rate: how many single-site, signal-like events pass. We measure it on the 1592 keV peak in A, and it becomes the signal efficiency in the fit. And the false positive rate: how many multi-site, background-like events pass, measured on the 2103 keV peak in B. Real data has no labels, so these known peaks are our labels.</aside>
+</section>
+
+<section id="method">
+<p class="eyebrow">STEPS 2–3 · METHOD</p>
+<h2>Count the peak, subtract the floor under it</h2>
+<div class="row" style="gap:80px">
+<div class="side" style="width:820px">
+<p class="formula">ε = (N<sub>c</sub> − τB<sub>c</sub>) / (N − τB)</p>
+<table>
+<tr><th style="width:22%">Symbol</th><th>Meaning</th></tr>
+<tr><td>N, B</td><td>Events in the peak window, in the baseline windows</td></tr>
+<tr><td>N<sub>c</sub>, B<sub>c</sub></td><td>The same, after the cut</td></tr>
+<tr><td>τ</td><td>Peak width / baseline width = 1</td></tr>
+</table>
+</div>
+<div class="side" style="width:760px">
+<div class="stat"><p class="label">Peak window</p><p class="body">μ ± 2σ, from step 4’s fit of each peak</p></div>
+<div class="stat"><p class="label">Baseline windows</p><p class="body">4σ to 6σ from μ, one on each side</p>
+<p class="note">Beyond 4σ only 0.006% of the peak leaks in. Two sides cancel a sloped floor. Together they are 4σ wide, like the peak window, so τ = 1.</p></div>
+</div>
+</div>
+<aside>[About 45 seconds]
+
+Not every event in a peak window belongs to the peak. Some come from the continuum floor underneath. So we use the baseline subtraction from Lecture 5.
+
+We count events in a peak window, mu plus or minus two sigma from the step 4 fits, and in two baseline windows, four to six sigma away on each side. Beyond four sigma almost no peak events leak in, and one window on each side cancels a sloped floor. Together the two baselines are as wide as the peak window, so tau is one.
+
+The efficiency is then: events that pass in the peak minus those that pass in the baseline, divided by the same difference before the cut.</aside>
+</section>
+
+<section id="tpr">
+<p class="eyebrow">STEP 2 · TRUE POSITIVE RATE</p>
+<h2>Every net 1592 keV event passes</h2>
+<div class="row">
+<div class="figure">
+<img src="../results/step2/peak_1592_before_after_cut.png" alt="1592 keV peak in sample A before and after the score cut, with the peak window and the two baseline windows shaded; the two histograms almost overlap" style="width:1050px;height:583px">
+<p class="note">Blue: all events in A. Orange: score &gt; 0.5. Orange band: peak window; grey: baselines.</p>
+</div>
+<div class="side" style="width:520px">
+<table>
+<tr><th></th><th class="num">All</th><th class="num">Pass</th></tr>
+<tr><td>Peak window</td><td class="num">74</td><td class="num">72</td></tr>
+<tr><td>Baselines</td><td class="num">9</td><td class="num">7</td></tr>
+</table>
+<div class="stat">
+<p class="label">TPR at t = 0.5</p>
+<p class="big">1.00 ± 0.03</p>
+<p class="note">(72 − 7) / (74 − 9) = 65 / 65</p>
+</div>
+</div>
+</div>
+<aside>[About 40 seconds]
+
+Here is the 1592 keV peak in A: blue before the cut, orange after. They almost lie on top of each other.
+
+In the peak window 74 events, and 72 pass. In the baseline windows 9 events, and 7 pass. So the TPR is 72 minus 7 over 74 minus 9: 65 over 65, exactly one. Every net peak event passes.
+
+That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 net events, so we need an honest error bar.</aside>
+</section>
+
+<section id="errors">
+<p class="eyebrow">STEPS 2–3 · UNCERTAINTY</p>
+<h2>Error bars from a Monte Carlo</h2>
+<div class="cards" style="margin-top:48px">
+<div class="card"><h3>Binomial formula</h3><p class="body">√(ε(1 − ε)/n) is 0 when ε = 1, and it ignores the noise in the baseline counts.</p></div>
+<div class="card"><h3>Monte Carlo</h3><p class="body">Redraw the four counts (peak pass, peak fail, baseline pass, baseline fail) from Poisson, 100,000 times. Quote the middle 68%.</p></div>
+</div>
+<table style="margin-top:48px">
+<tr><th style="width:28%"></th><th class="num">Value at t = 0.5</th><th class="num">Monte Carlo 68% range</th><th class="num">Binomial error</th></tr>
+<tr><td>TPR (1592 keV, A)</td><td class="num">1.00</td><td class="num">0.97 – 1.03</td><td class="num">0</td></tr>
+<tr><td>FPR (2103 keV, B)</td><td class="num">0.046</td><td class="num">0.019 – 0.073</td><td class="num">0.020</td></tr>
+</table>
+<aside>[About 35 seconds]
+
+The usual binomial error from Lecture 6 is the square root of epsilon times one minus epsilon, over n. At epsilon equal to one that is zero, which isn’t honest, and it ignores the noise in the baseline.
+
+So we used Monte Carlo error propagation, also from Lecture 6. The four separate counts are each Poisson, so we redraw them a hundred thousand times, recompute the efficiency each time, and take the middle 68 percent. For the TPR that gives 0.97 to 1.03. Values above one just mean the baseline fluctuated down.</aside>
+</section>
+
+<section id="fpr">
+<p class="eyebrow">STEP 3 · FALSE POSITIVE RATE</p>
+<h2>Only about 5% of 2103 keV events pass</h2>
+<div class="row">
+<div class="figure">
+<img src="../results/step3/peak_2103_before_after_cut.png" alt="2103 keV peak in sample B before and after the score cut; after the cut only a few scattered events remain" style="width:1000px;height:556px">
+<p class="note">Blue: all events in B. Orange: score &gt; 0.5. Counts: N = 133, N<sub>c</sub> = 7, B = 25, B<sub>c</sub> = 2.</p>
+</div>
+<div class="side" style="width:570px">
+<div class="stat">
+<p class="label">FPR at t = 0.5</p>
+<p class="big">0.046 ± 0.028</p>
+<p class="note">(7 − 2) / (133 − 25) = 5 / 108</p>
+</div>
+<table>
+<tr><th>Peak window</th><th class="num">FPR</th></tr>
+<tr><td>μ ± 1.5σ</td><td class="num">0.038</td></tr>
+<tr><td>μ ± 2σ (used)</td><td class="num">0.046</td></tr>
+<tr><td>μ ± 3σ</td><td class="num">0.043</td></tr>
+</table>
+<p class="note">Half the spread, 0.004, is far below the 0.028 statistical error, so no systematic is added.</p>
+</div>
+</div>
+<aside>[About 40 seconds]
+
+Now the 2103 keV peak in B. Blue is before the cut, orange after: the peak almost disappears.
+
+Of 133 events in the peak window only 7 pass, and 2 of 25 pass in the baselines. So the FPR is 5 over 108, about 4.6 percent, with a Monte Carlo error of about 2.8 percent.
+
+We also checked whether the window size matters. With plus or minus 1.5, 2 and 3 sigma, the FPR moves between 3.8 and 4.6 percent. Half that spread is 0.4 percent, much smaller than the statistical error, so we don’t add a systematic.</aside>
+</section>
+
+<section id="roc">
+<p class="eyebrow">STEPS 2–3 · ROC CURVE</p>
+<h2>t = 0.5 sits at the corner of the ROC curve</h2>
+<div class="row" style="gap:72px">
+<div class="figure">
+<img src="../results/step3/roc_from_peaks.png" alt="ROC curve built from the 1592 and 2103 keV peaks, rising steeply to the top-left corner, with the t = 0.5 point marked in red at FPR 0.046 and TPR 1.0; area under the curve 0.98" style="width:620px;height:620px">
+</div>
+<div class="side" style="width:880px">
+<div class="stat"><p class="label">Area under the curve</p><p class="big">AUC = 0.98</p><p class="note">Thresholds 0 to 0.99 in steps of 0.01.</p></div>
+<table>
+<tr><th>Threshold t</th><th class="num">TPR</th><th class="num">FPR</th></tr>
+<tr><td>0.1</td><td class="num">0.98</td><td class="num">0.102</td></tr>
+<tr><td>0.3</td><td class="num">1.00</td><td class="num">0.065</td></tr>
+<tr><td><b>0.5 (used)</b></td><td class="num"><b>1.00</b></td><td class="num"><b>0.046</b></td></tr>
+<tr><td>0.8</td><td class="num">0.95</td><td class="num">0.037</td></tr>
+<tr><td>0.9</td><td class="num">0.77</td><td class="num">0.037</td></tr>
+</table>
+</div>
+</div>
+<aside>[About 40 seconds]
+
+Repeating both measurements at every threshold from 0 to 0.99 gives a ROC curve built only from real data peaks, as in Lecture 3 and homework 2. The area under it is 0.98.
+
+Our cut, the red dot, sits right at the corner. The table shows why. Above 0.5 the FPR barely drops, it stays near 4 percent up to 0.9, but the TPR falls, to 77 percent at 0.9. Below 0.5 more background gets in with no gain in signal. So the lecture default is also a sensible choice for our data.</aside>
+</section>
+
+<section id="handoff" class="handoff">
+<p class="eyebrow">HAND-OFF</p>
+<h2>What the cut gives the rest of the analysis</h2>
+<div class="cards">
+<div class="card"><h3>Step 5: apply the cut</h3><p class="body">Keep score &gt; 0.5 in A, B, C and Target, then build the energy PDFs after the cut.</p></div>
+<div class="card"><h3>Step 6: efficiency correction</h3><p class="body">Signal efficiency ε = TPR = 1.00 ± 0.03. The cut removes about 95% of multi-site background (FPR = 0.046).</p></div>
+</div>
+<aside>[About 20 seconds]
+
+So here is what I hand on. Step 5 applies the cut, score above 0.5, to all four samples and builds the PDFs. Step 6 uses the TPR, 1.00 plus or minus 0.03, as the signal efficiency. And the cut removes about 95 percent of multi-site background.
+
+Over to [Person 3] for the fit.</aside>
+</section>
+
+</body></html>
