@@ -1,0 +1,76 @@
+{
+  "threshold": 0.5,
+  "windows": {
+    "mu_keV": 2103.945,
+    "sigma_keV": 4.601,
+    "peak_keV": [
+      2094.74,
+      2113.15
+    ],
+    "baseline_low_keV": [
+      2076.34,
+      2085.54
+    ],
+    "baseline_high_keV": [
+      2122.35,
+      2131.55
+    ],
+    "tau": 1.0
+  },
+  "counts_at_threshold": {
+    "N": 133,
+    "B": 25,
+    "Nc": 7,
+    "Bc": 2
+  },
+  "fpr": {
+    "value": 0.0463,
+    "mc_std": 0.0275,
+    "mc_68_interval": [
+      0.019,
+      0.0732
+    ],
+    "binomial_err": 0.0202,
+    "net_peak_events": 108.0,
+    "window_half_spread": 0.004,
+    "window_syst_carried": false
+  },
+  "window_check": {
+    "plus_minus_1.5_sigma": {
+      "N": 110,
+      "B": 25,
+      "Nc": 5,
+      "Bc": 2,
+      "tau": 0.75,
+      "fpr": 0.0384
+    },
+    "plus_minus_2_sigma": {
+      "N": 133,
+      "B": 25,
+      "Nc": 7,
+      "Bc": 2,
+      "tau": 1.0,
+      "fpr": 0.0463
+    },
+    "plus_minus_3_sigma": {
+      "N": 155,
+      "B": 25,
+      "Nc": 8,
+      "Bc": 2,
+      "tau": 1.5,
+      "fpr": 0.0426
+    }
+  },
+  "roc_from_peaks": {
+    "auc": 0.9801
+  },
+  "fpr_at_other_thresholds": {
+    "0.1": 0.1019,
+    "0.3": 0.0648,
+    "0.5": 0.0463,
+    "0.7": 0.037,
+    "0.8": 0.037,
+    "0.9": 0.037,
+    "0.95": 0.0185
+  }
+}
