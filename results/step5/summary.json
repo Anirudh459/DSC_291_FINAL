@@ -1,0 +1,32 @@
+{
+  "score_threshold": 0.5,
+  "bin_width_keV": 20,
+  "n_bins": 165,
+  "samples": {
+    "A": {
+      "events_total": 12000,
+      "events_pass": 8987,
+      "pass_fraction": 0.74892
+    },
+    "B": {
+      "events_total": 12000,
+      "events_pass": 1842,
+      "pass_fraction": 0.1535
+    },
+    "C": {
+      "events_total": 5000,
+      "events_pass": 1575,
+      "pass_fraction": 0.315
+    },
+    "Target": {
+      "events_total": 3026,
+      "events_pass": 1401,
+      "pass_fraction": 0.46299
+    }
+  },
+  "signal_pdf": {
+    "mu_keV": 2038.385,
+    "sigma_keV": 3.905,
+    "fraction_inside_range": 1.0
+  }
+}

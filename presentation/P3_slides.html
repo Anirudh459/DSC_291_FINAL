@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DSC 291 Final – PDFs after the cut and the fit (Person 3)</title>
+<!-- Person 3 slides (step 5 now; step 6 to be added). Same style as P1/P2. Figures load from ../results/; speaker notes are in each <aside> and in P3_script.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+* { margin: 0 }
+@page { size: 1920px 1080px; margin: 0 }
+body { font: 32px/1.2 sans-serif; background: #555 }
+body > section { width: 1920px; height: 1080px; overflow: hidden; box-sizing: border-box; position: relative; page-break-after: always; break-after: page }
+aside { display: none }
+h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+body { font-family: 'Inter', Arial, sans-serif; color: #14213D; }
+
+section {
+  background: #F7F6F2;
+  color: #14213D;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; }
+h1 { font-size: 96px; line-height: 1.05; }
+h2 { font-size: 64px; line-height: 1.1; margin-top: 12px; }
+h3 { font-size: 44px; line-height: 1.15; }
+
+.eyebrow { font-size: 24px; font-weight: 600; color: #B4491F; letter-spacing: 2px; }
+.lede { font-size: 32px; line-height: 1.4; color: #4A5568; }
+.body { font-size: 32px; line-height: 1.4; color: #14213D; }
+.note { font-size: 24px; line-height: 1.4; color: #4A5568; }
+
+/* Cover */
+.cover { background: #14213D; color: #F7F6F2; justify-content: center; }
+.cover .eyebrow { color: #E8875C; }
+.cover h1 { color: #F7F6F2; width: 1500px; margin-top: 24px; }
+.cover .lede { color: #C9D3E3; margin-top: 40px; }
+.cover .note { color: #C9D3E3; margin-top: 16px; }
+
+/* Card rows */
+.cards { display: flex; gap: 32px; margin-top: 56px; }
+.card { flex: 1; background: #ECEAE3; padding: 40px; border-radius: 16px; border-top: 6px solid #B4491F; display: flex; flex-direction: column; gap: 16px; }
+.card .body { font-size: 30px; }
+.closing { margin-top: 56px; }
+
+/* Figure + side column */
+.row { display: flex; gap: 54px; margin-top: 48px; align-items: flex-start; }
+.side { display: flex; flex-direction: column; gap: 24px; }
+.figure { display: flex; flex-direction: column; gap: 16px; }
+.figure img { object-fit: contain; background: #FFFFFF; border-radius: 8px; }
+
+/* Stat cards */
+.stat { background: #ECEAE3; padding: 32px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
+.stat .label { font-size: 24px; font-weight: 600; color: #B4491F; }
+.stat .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: #14213D; }
+.stat .note { color: #4A5568; }
+
+/* Tables */
+table { font-size: 28px; color: #14213D; width: 100%; }
+.side table { font-size: 28px; }
+
+/* Hand-off statement slide */
+.handoff { background: #B4491F; color: #F7F6F2; }
+.handoff .eyebrow { color: #FBE3D6; }
+.handoff h2 { color: #F7F6F2; }
+.handoff .cards { margin-top: 72px; }
+.handoff .card { background: #9A3D19; border-top: 6px solid #F7F6F2; }
+.handoff .card h3 { color: #F7F6F2; }
+.handoff .card .body { color: #FBE3D6; }
+.formula { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 600; background: #ECEAE3; border-radius: 16px; padding: 32px 48px; align-self: flex-start; }
+td.num, th.num { text-align: right }
+</style></head>
+<body>
+<section id="cover" class="cover">
+<p class="eyebrow">DSC 291 FINAL PROJECT · PART 3 OF 4</p>
+<h1>From the cut to the fit</h1>
+<p class="lede">Step 5: energy PDFs after the cut · Step 6: fitting Target (to be added)</p>
+<p class="note">[Presenter name] · Majorana Demonstrator neutrinoless double-beta decay search</p>
+<aside>[About 10 seconds]
+
+Thanks, [Person 2]. I’m [name]. I’ll take the cut we just chose, apply it to all four samples, and build the shapes that our fit to Target uses.</aside>
+</section>
+
+<section id="pdfs">
+<p class="eyebrow">STEP 5 · APPLY THE CUT</p>
+<h2>The cut keeps 75% of A, 15% of B and 32% of C</h2>
+<div class="row" style="margin-top:40px;gap:24px">
+<div class="stat" style="flex:1"><p class="label">A</p><p class="big">0.749</p><p class="note">8,987 of 12,000 pass</p></div>
+<div class="stat" style="flex:1"><p class="label">B</p><p class="big">0.154</p><p class="note">1,842 of 12,000 pass</p></div>
+<div class="stat" style="flex:1"><p class="label">C</p><p class="big">0.315</p><p class="note">1,575 of 5,000 pass</p></div>
+<div class="stat" style="flex:1"><p class="label">Target</p><p class="big">0.463</p><p class="note">1,401 of 3,026 pass</p></div>
+</div>
+<img src="../results/step5/step5_pdfs.png" alt="Left: energy PDFs of A, B and C after the score cut on a log scale, with C dominating 1800 to 2500 keV. Right: Target after the cut from 1700 to 2500 keV with error bars, and a 10-event signal shape at 2038 keV in red." style="width:1360px;height:503px;object-fit:contain;background:#FFFFFF;border-radius:8px;margin-top:28px;align-self:center">
+<p class="note" style="margin-top:12px;align-self:center">20 keV bins. PDF = passing events per bin ÷ all passing events. Red: the signal shape for 10 events, to show its size.</p>
+<aside>[About 50 seconds]
+
+We apply the same cut, score above 0.5, to A, B, C and Target. The top row is the fraction of each sample that passes. A keeps 75 percent, because it is mostly single-site. B keeps only 15 percent, because it is mostly multi-site. C keeps about a third. These are not the TPR and FPR: those were for two peaks, and these are for whole samples at every energy.
+
+On the left are the energy PDFs of the events that pass. A and B share the low-energy lines, and C dominates between 1800 and 2500 keV. So near 2039 keV, the background left after the cut comes mostly from C.
+
+On the right is Target after the cut, with the shape that 10 signal events would make. With 20 keV bins, a signal would show up as a small excess in two bins.
+
+Step 6 fits Target with these shapes. Dividing each sample’s passing counts by its total before the cut builds the pass fraction into the fit, so the fitted thetas count events before the cut.</aside>
+</section>
+
+</body></html>
