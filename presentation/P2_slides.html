@@ -119,11 +119,11 @@ Then we need two numbers. The true positive rate: how many single-site, signal-l
 <p class="note">Beyond 4σ only 0.006% of the peak leaks in. Two sides cancel a sloped floor. Together they are 4σ wide, like the peak window, so τ = 1.</p></div>
 </div>
 </div>
-<aside>[About 45 seconds]
+<aside>[About 65 seconds]
 
-Not every event in a peak window belongs to the peak. Some come from the continuum floor underneath. So we use the baseline subtraction from Lecture 5.
+To count a peak, we draw a peak window around it: mu plus or minus two sigma from the step 4 fit, which holds about 95 percent of the peak. On the next slides it’s the orange band. But not every event in that window belongs to the peak. The peak sits on a floor of other events, mostly Compton-scattered gammas, and some of them land inside the window too. So we use the baseline subtraction from Lecture 5.
 
-We count events in a peak window, mu plus or minus two sigma from the step 4 fits, and in two baseline windows, four to six sigma away on each side. Beyond four sigma almost no peak events leak in, and one window on each side cancels a sloped floor. Together the two baselines are as wide as the peak window, so tau is one.
+We count events in a peak window, mu plus or minus two sigma from the step 4 fits, and in two baseline windows, four to six sigma away on each side. Beyond four sigma almost no peak events leak in. We use one window on each side because the floor usually slopes. If it rises to the right, the left window reads too low and the right window too high, by the same amount, so together they give exactly the floor under the peak. With only one side, we’d subtract too little or too much. Together the two baselines are as wide as the peak window, so tau is one.
 
 The efficiency is then: events that pass in the peak minus those that pass in the baseline, divided by the same difference before the cut.</aside>
 </section>
@@ -170,11 +170,11 @@ That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 
 <tr><td>TPR (1592 keV, A)</td><td class="num">1.00</td><td class="num">0.97 – 1.03</td><td class="num">0</td></tr>
 <tr><td>FPR (2103 keV, B)</td><td class="num">0.046</td><td class="num">0.019 – 0.073</td><td class="num">0.020</td></tr>
 </table>
-<aside>[About 35 seconds]
+<aside>[About 50 seconds]
 
 The usual binomial error from Lecture 6 is the square root of epsilon times one minus epsilon, over n. At epsilon equal to one that is zero, which isn’t honest, and it ignores the noise in the baseline.
 
-So we used Monte Carlo error propagation, also from Lecture 6. The four separate counts are each Poisson, so we redraw them a hundred thousand times, recompute the efficiency each time, and take the middle 68 percent. For the TPR that gives 0.97 to 1.03. Values above one just mean the baseline fluctuated down.</aside>
+So we used Monte Carlo error propagation, also from Lecture 6. The four separate counts are each Poisson, so we redraw them a hundred thousand times, recompute the efficiency each time, and take the middle 68 percent. For the TPR that gives 0.97 to 1.03. The range goes above one, which a real efficiency can’t. Here’s why. The baselines are as wide as the peak window, so they tell us how many floor events fail the cut inside the window. The window holds those floor events plus the peak, so it should have at least as many failures as the baselines. Our real data has two and two: no peak events fail, so the TPR is exactly one. In some random redraws, the baselines get more failures than the window, by chance with such small counts, and the formula comes out above one. That’s just noise, not an efficiency above 100 percent.</aside>
 </section>
 
 <section id="fpr">
