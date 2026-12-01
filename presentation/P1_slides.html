@@ -79,7 +79,7 @@ table { font-size: 28px; color: #14213D; width: 100%; }
 <p class="note">[Presenter name] · Majorana Demonstrator neutrinoless double-beta decay search</p>
 <aside>[About 10 seconds]
 
-Hi, I’m [name]. I’ll cover steps 1 and 4 of our analysis: what our energy spectra look like, and what a neutrinoless double-beta decay signal would look like when it goes through our own energy model.</aside>
+Hi, I’m [name]. I’ll cover steps 1 and 4 of our analysis: what our energy spectra look like, and what a neutrinoless double-beta decay signal would look like in the energies our regression model predicts.</aside>
 </section>
 
 <section id="motivation">
@@ -93,13 +93,13 @@ Hi, I’m [name]. I’ll cover steps 1 and 4 of our analysis: what our energy sp
 <p class="lede closing">The score separates single-site from multi-site. <b>My part is the energy:</b> where a 2039 keV peak lands in our reconstructed energy, and how wide it is.</p>
 <aside>[About 45 seconds]
 
-Neutrinoless double-beta decay in germanium-76 would send out two electrons that together always carry the same energy, the Q-value: 2039 keV. So a signal shows up as one narrow peak at 2039 keV.
+Neutrinoless double-beta decay in germanium-76 would send out two electrons that together always carry the same energy, the Q-value: 2039 kilo-electron-volts, or keV. So a signal shows up as one narrow peak at 2039 keV.
 
 Those electrons stop within about a millimetre, so the whole event happens in one spot. We call that a single-site event.
 
 Most backgrounds are gamma rays. They Compton-scatter at several places in the crystal, so they are multi-site, and they are spread out over all energies.
 
-So two things separate signal from background: the score from our classifier, which says single-site or multi-site, and the energy. My part is the energy: what our spectra look like, and exactly where, and how wide, a 2039 keV peak would be in our reconstructed energy.</aside>
+So two things separate signal from background: the score from our classifier, which says single-site or multi-site, and the energy. My part is the energy: what our spectra look like, and exactly where, and how wide, a 2039 keV peak would be in the energies our regression model predicts.</aside>
 </section>
 
 <section id="data">
@@ -121,13 +121,13 @@ So two things separate signal from background: the score from our classifier, wh
 <p class="note">Each histogram scaled to unit area, so it is a binned PDF. Dotted lines: 583, 1592, 2039, 2103, 2614 keV.</p>
 </div>
 </div>
-<aside>[About 40 seconds]
+<aside>[About 50 seconds]
 
-We combined the score from our classification submission with the energy from our regression submission, and used the cohort file to split events into four samples: A and B with 12,000 events each, C with 5,000, and Target with about 3,000.
+We combined the score from our classification submission with the energy from our regression submission. The cohort file lists which events belong to each sample, and we used it to split them into four: A and B with 12,000 events each, C with 5,000, and Target with about 3,000.
 
 We checked the energies first: nothing missing or negative, and they agree with the second energy row to about 1 keV.
 
-Here are the four spectra, each scaled to unit area, so each one is a binned PDF. A and B share the same low-energy gamma lines. C is dominated by a broad continuum between 2000 and 2700 keV. Target looks like a mix of the three, and that is exactly what the fit in step 6 uses.</aside>
+This figure uses only the energies our regression model predicted; the classifier score isn’t used until the cut in step 2. Each spectrum is scaled to unit area, so each one is a binned PDF. A and B share the same low-energy gamma lines. C is dominated by a broad continuum between 2000 and 2700 keV. Target looks like a mix of the three, and that is exactly what the fit in step 6 uses.</aside>
 </section>
 
 <section id="rulers">
@@ -142,10 +142,10 @@ Here are the four spectra, each scaled to unit area, so each one is a binned PDF
 <tr><td>238.6, 583.2, 727.3, 860.6</td><td>²¹²Pb, ²⁰⁸Tl, ²¹²Bi, ²⁰⁸Tl gammas</td><td>Gamma lines</td><td>Low-energy anchors</td></tr>
 </table>
 </div>
-<p class="note" style="margin-top:32px">1592 and 2103 keV as signal and background stand-ins: Lecture3 p. 18. Exact energies of the other lines: standard decay tables.</p>
-<aside>[About 40 seconds]
+<p class="note" style="margin-top:32px">1592 and 2103 keV serve as signal and background stand-ins. Exact energies of the other lines: standard decay tables.</p>
+<aside>[About 45 seconds]
 
-To learn how our energy model behaves, we need lines whose true energy we already know. The thorium chain gives us several.
+To learn how our energy model behaves, we need calibration peaks: lines whose true energy we know from physics. They come from the thorium decay chain, the radioactive source used to calibrate the detector, which is why A, B and C are full of them.
 
 2614 keV, from thallium-208, is the parent line. When that gamma makes an electron–positron pair, the positron annihilates into two 511 keV photons. If one escapes, we see 2103 keV: the single-escape peak, which is multi-site. If both escape, we see 1592 keV: the double-escape peak, which is single-site, just like our signal.
 
@@ -155,11 +155,13 @@ Lecture 3 uses these two as stand-ins for signal and background, and steps 2 and
 <section id="fits">
 <p class="eyebrow">STEP 4 · PEAK FITS</p>
 <h2>Each line: a Gaussian on a sloped background</h2>
-<p class="note" style="margin-top:16px">Binned Poisson likelihood (Lecture10 p. 3), minimised with iminuit. 1592 keV in A only, 2103 keV in B only, other lines in A + B + C.</p>
+<p class="note" style="margin-top:16px">Binned Poisson likelihood, minimised with iminuit. 1592 keV in A only, 2103 keV in B only, other lines in A + B + C.</p>
 <img src="../results/step4/peak_fits.png" alt="Seven peak fits, each a Gaussian plus linear background, at 239, 583, 727, 861, 1592, 2103 and 2614 keV, with fitted mu and sigma in each title" style="width:1500px;height:656px;object-fit:contain;background:#FFFFFF;border-radius:8px;margin-top:24px;align-self:center">
-<aside>[About 35 seconds]
+<aside>[About 55 seconds]
 
-We fit each line with a Gaussian sitting on a sloped, straight-line background, using the binned Poisson likelihood from Lecture 10 and iminuit. The 1592 keV line is fit only in A and 2103 keV only in B, matching the project description; the other lines use A, B and C together for more events.
+For each line, we take the energies our regression model predicted and histogram only those within 25 keV of the line’s true energy, in 1 keV bins. So the y-axis in every panel is counts per 1 keV bin. Each panel has its own scale, because the lines have very different numbers of events: about a thousand per bin at 239 keV, but only about ten at 1592.
+
+A peak never sits on zero. Underneath it is a floor of other events, mostly gammas that Compton-scattered, and across the window that floor usually tilts a little. So we fit a Gaussian for the peak plus a sloped straight line for the floor. If we forced the floor flat, the Gaussian would shift and widen to make up for it. We use the binned Poisson likelihood from Lecture 10, minimised with iminuit. The 1592 keV line is fit only in A and 2103 keV only in B, matching the project description; the other lines use A, B and C together for more events.
 
 Each fit gives us two numbers: the centre, mu, and the width, sigma.
 
@@ -172,7 +174,7 @@ The biggest peaks have small p-values. With a thousand or more events, small dep
 <div class="row">
 <div class="figure">
 <img src="../results/step4/calibration_and_resolution.png" alt="Left: fitted minus true peak energy against true energy with a straight-line fit. Right: fitted peak width against energy with linear and square-root fits. 2039 keV marked in black on both." style="width:1110px;height:427px">
-<p class="note">Least-squares fits through the seven peaks (Lecture8 p. 4); 2039 keV marked in black.</p>
+<p class="note">Least-squares fits through the seven peaks; 2039 keV marked in black.</p>
 </div>
 <div class="side" style="width:500px">
 <div class="stat">
@@ -187,13 +189,13 @@ The biggest peaks have small p-values. With a thousand or more events, small dep
 </div>
 </div>
 </div>
-<aside>[About 45 seconds]
+<aside>[About 60 seconds]
 
-There is no known line at 2039 keV, and Target is blinded, so we interpolate from the lines we do have.
+There is no known line at 2039 keV. And we don’t use Target to set the signal shape: Target is where we’re looking for the signal, so using it would be circular. So we interpolate from the lines we do have.
 
-On the left is how far each fitted centre is from its true energy. Our regressor reads slightly low, and more so at higher energy. A straight line fits this well, chi-squared 6 for 5 degrees of freedom. Read at 2039, it says a true 2039 keV event lands at 2038.4 keV.
+Both panels plot one of the two fit numbers against each line’s true energy. On the left, the y-axis is the fitted centre minus the true energy: how far off our regressor reads. We plot the difference, not mu itself, so that offsets of a fraction of a keV are visible. Our regressor reads slightly low, and more so at higher energy. A straight line fits this well, chi-squared 6 for 5 degrees of freedom. Read at 2039, it says a true 2039 keV event lands at 2038.4 keV.
 
-On the right are the peak widths. They grow almost in proportion to energy. The usual germanium square-root form fits badly, chi-squared 80 against 14 for the straight line. That makes sense: most of our spread comes from the neural-network regressor, not from the detector itself. Read at 2039: sigma is 3.9 keV.</aside>
+On the right, the y-axis is the fitted sigma: how wide each peak is, in keV. The widths grow almost in proportion to energy. We also tried the square-root form that is standard for germanium detectors, where the width comes from electronic noise and charge statistics. It fits badly, chi-squared 80 against 14 for the straight line. That tells us most of our spread comes from the neural-network regressor, not from the detector itself. Read at 2039: sigma is 3.9 keV.</aside>
 </section>
 
 <section id="signal">
@@ -212,14 +214,14 @@ On the right are the peak widths. They grow almost in proportion to energy. The 
 <tr><td>± 25 keV (used)</td><td style="text-align:right">3.91 keV</td></tr>
 <tr><td>± 40 keV</td><td style="text-align:right">4.36 keV</td></tr>
 </table>
-<p class="note">The 2614 keV peak is a narrow spike on a wider body, so its width depends on the window. Half the spread: 0.58 keV systematic (Lecture6 pp. 7–9).</p>
+<p class="note">The 2614 keV peak is a narrow spike on a wider body, so its width depends on the window. Half the spread: 0.58 keV systematic.</p>
 </div>
 </div>
-<aside>[About 40 seconds]
+<aside>[About 55 seconds]
 
-So our signal PDF is a Gaussian centred at 2038.4 keV with a sigma of 3.9 keV. Here it is drawn on Target, scaled to 20 example events only to show how big it is next to the background. No fit happens here; the analysis stays blind.
+So our signal PDF is a Gaussian centred at 2038.4 keV with a sigma of 3.9 keV. Here it is in red on Target’s spectrum near 2039 keV, all scores, no cut. The y-axis is counts per 2 keV bin. The red curve is scaled to 20 example events. That number was chosen only so the curve, about four counts per bin at its top, is about as tall as Target’s background and easy to compare. It is not a measurement, and nothing is fitted here.
 
-One honest caveat. The size of the fit window was a choice. If we refit with windows of plus or minus 15, 25 and 40 keV, the centre barely moves, but the width at 2039 goes from 3.2 to 4.4 keV. That is because of the spike on the 2614 keV peak: a narrow window sees only the spike, a wide one sees the whole body. Half the spread gives a systematic error of 0.58 keV on sigma, about four times the statistical error.</aside>
+One honest caveat. Each calibration fit used a window of plus or minus 25 keV around the line, and that size was a choice. If we refit with windows of plus or minus 15, 25 and 40 keV, the centre barely moves, but the width at 2039 goes from 3.2 to 4.4 keV. That is because of the spike on the 2614 keV peak: a narrow window sees only the spike, a wide one sees the whole body. Half the spread gives a systematic error of 0.58 keV on sigma, about four times the statistical error.</aside>
 </section>
 
 <section id="handoff" class="handoff">
