@@ -1,6 +1,6 @@
-"""Shared model for steps 5-8: template fit of the Target histogram.
+"""Shared model for steps 6-8: template fit of the Target histogram.
 
-Imported by step5_7_fit_limit.py and step8_sensitivity.py (no output of its own).
+Imported by step6_fit.py and step6_robustness.py, and reusable by steps 7-8 (no output of its own).
 
 Model. After the score cut, the expected number of Target events in energy bin i is
     nu_i = theta_A * n_A,i / N_A  +  theta_B * n_B,i / N_B  +  theta_C * n_C,i / N_C
@@ -17,6 +17,17 @@ calibration estimates theta_A = 1350 +- 100 and theta_B = 770 +- 270, and a Gaus
 constraint on the TPR from step 2:
     -ln L = sum_i [nu_i - n_i ln nu_i]  +  constraint terms
 Free parameters: theta_A, theta_B, theta_C, theta_NLDBD (>= 0), TPR.
+
+Optional extensions, all OFF by default (the nominal step 6 fit does not use them; the
+robustness checks in step6_robustness.py switch them on one at a time):
+  * bb=True        template statistics. The A/B/C templates are themselves Poisson counts, so each
+                   bin's background prediction has a variance sum_X (theta_X / N_X)^2 n_X,i. A per-bin
+                   scale factor beta_i ~ Gauss(1, that relative variance) absorbs it, solved analytically
+                   (Barlow-Beeston-lite, Conway 2011).
+  * use_fail=True  also fit the Target events that FAIL the cut, with the failing A/B/C templates and
+                   signal fraction (1 - TPR). The failing events hold almost no signal but pin theta_B
+                   and theta_C with all 3026 Target events.
+  * use_priors=False  drop the Gaussian constraints on theta_A and theta_B.
 """
 import numpy as np
 from scipy.optimize import minimize
@@ -31,20 +42,25 @@ NAMES = ["theta_A", "theta_B", "theta_C", "theta_NLDBD", "TPR"]
 class Model:
     """Binned templates, Target counts and signal shape for one choice of cut / binning."""
 
-    def __init__(self, samples, threshold, mu, sigma, tpr, tpr_err, bin_width=20, low=-40, high=3260):
+    def __init__(self, samples, threshold, mu, sigma, tpr, tpr_err, bin_width=20, low=-40, high=3260,
+                 bb=False, use_fail=False, use_priors=True):
         self.edges = np.arange(low, high + 1e-9, bin_width)
         self.centers = (self.edges[:-1] + self.edges[1:]) / 2
         self.bin_width = bin_width
-        self.template = {}   # passing events per bin
-        self.n_total = {}    # all events of the sample
+        self.template = {}        # passing events per bin
+        self.template_fail = {}   # failing events per bin (only used when use_fail=True)
+        self.n_total = {}         # all events of the sample
         for name in ["A", "B", "C"]:
             score, energy = samples[name]
             self.template[name] = np.histogram(energy[score > threshold], bins=self.edges)[0].astype(float)
+            self.template_fail[name] = np.histogram(energy[score <= threshold], bins=self.edges)[0].astype(float)
             self.n_total[name] = len(score)
         score, energy = samples["Target"]
         self.target = np.histogram(energy[score > threshold], bins=self.edges)[0].astype(float)
+        self.target_fail = np.histogram(energy[score <= threshold], bins=self.edges)[0].astype(float)
         self.signal = np.diff(norm.cdf((self.edges - mu) / sigma))  # Gaussian integrated over each bin
         self.tpr, self.tpr_err = tpr, tpr_err
+        self.bb, self.use_fail, self.use_priors = bb, use_fail, use_priors
 
     @classmethod
     def from_step5(cls, npz_file, tpr, tpr_err):
@@ -76,11 +92,49 @@ def expected(model, par):
             + theta_N * tpr * model.signal)
 
 
+def _signal_and_background(model, par, fail=False):
+    """Signal and background expectation per bin, and the template-statistics variance of the background."""
+    theta_A, theta_B, theta_C, theta_N, tpr = par
+    templates = model.template_fail if fail else model.template
+    theta = {"A": theta_A, "B": theta_B, "C": theta_C}
+    background = sum(theta[k] * templates[k] / model.n_total[k] for k in "ABC")
+    variance = sum((theta[k] / model.n_total[k]) ** 2 * templates[k] for k in "ABC")
+    signal = theta_N * ((1 - tpr) if fail else tpr) * model.signal
+    return signal, background, variance
+
+
+def _poisson_bb(counts, signal, background, variance):
+    """sum_i [mu_i - n_i ln mu_i + (beta_i - 1)^2 / (2 r_i^2)] with mu_i = s_i + beta_i b_i and beta_i
+    profiled analytically (it solves a quadratic): Barlow-Beeston-lite."""
+    b = np.maximum(background, 1e-9)
+    r2 = np.where(variance > 0, variance / b ** 2, 0.0)
+    qa = b
+    qb = signal - b + b ** 2 * r2
+    qc = signal * b * r2 - signal - counts * b * r2
+    beta = np.where(r2 > 0, (-qb + np.sqrt(np.maximum(qb ** 2 - 4 * qa * qc, 0))) / (2 * qa), 1.0)
+    beta = np.maximum(beta, 1e-9)
+    mu = np.maximum(signal + b * beta, 1e-9)
+    penalty = np.where(r2 > 0, (beta - 1) ** 2 / (2 * np.where(r2 > 0, r2, 1.0)), 0.0)
+    return np.sum(mu - counts * np.log(mu) + penalty)
+
+
 def negative_log_likelihood(par, model):
-    nu = np.maximum(expected(model, par), 1e-9)   # tiny floor so ln(0) never happens
-    value = np.sum(nu - model.target * np.log(nu))
-    value += 0.5 * ((par[0] - THETA_A) / THETA_A_ERR) ** 2
-    value += 0.5 * ((par[1] - THETA_B) / THETA_B_ERR) ** 2
+    bb, use_fail = getattr(model, "bb", False), getattr(model, "use_fail", False)
+    if not bb and not use_fail:
+        nu = np.maximum(expected(model, par), 1e-9)   # tiny floor so ln(0) never happens
+        value = np.sum(nu - model.target * np.log(nu))
+    else:
+        value = 0.0
+        for fail, counts in [(False, model.target)] + ([(True, model.target_fail)] if use_fail else []):
+            s, b, v = _signal_and_background(model, par, fail)
+            if bb:
+                value += _poisson_bb(counts, s, b, v)
+            else:
+                nu = np.maximum(s + b, 1e-9)
+                value += np.sum(nu - counts * np.log(nu))
+    if getattr(model, "use_priors", True):
+        value += 0.5 * ((par[0] - THETA_A) / THETA_A_ERR) ** 2
+        value += 0.5 * ((par[1] - THETA_B) / THETA_B_ERR) ** 2
     value += 0.5 * ((par[4] - model.tpr) / model.tpr_err) ** 2
     return value
 

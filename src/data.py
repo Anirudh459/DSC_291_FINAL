@@ -3,10 +3,10 @@
 Prediction row sources (the project description asks us to state them):
   - Row 0, classification score:
       midterm_predictions/waveform_classification/waveform_classification_predictions.npy
-      (best classification submission, Gradescope id 444397418)
+      (best classification submission, Gradescope id 444579448)
   - Row 1, reconstructed energy in keV:
       midterm_predictions/energy_regression/energy_regression_predictions.npy
-      (best regression submission, Gradescope id 444579448)
+      (best regression submission, Gradescope id 444397418)
 """
 from pathlib import Path
 
