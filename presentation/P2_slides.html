@@ -78,10 +78,10 @@ td.num, th.num { text-align: right }
 <p class="eyebrow">DSC 291 FINAL PROJECT · PART 2 OF 4</p>
 <h1>How well does our score cut work?</h1>
 <p class="lede">Steps 2 and 3: true positive rate, false positive rate and the ROC curve</p>
-<p class="note">[Presenter name] · Majorana Demonstrator neutrinoless double-beta decay search</p>
+<p class="note">Anirudh Ramachandran · Majorana Demonstrator neutrinoless double-beta decay search</p>
 <aside>[About 10 seconds]
 
-Thanks, [Person 1]. I’m [name]. I’ll cover steps 2 and 3: we choose a score cut, then measure how much signal it keeps and how much background it lets through, using the two peaks you just saw.</aside>
+Thanks, Nisaj. I’m Anirudh. I’ll cover steps 2 and 3: we choose a score cut, then measure how much signal it keeps and how much background it lets through, using the two peaks you just saw.</aside>
 </section>
 
 <section id="cut">
@@ -119,13 +119,11 @@ Then we need two numbers. The true positive rate: how many single-site, signal-l
 <p class="note">Beyond 4σ only 0.006% of the peak leaks in. Two sides cancel a sloped floor. Together they are 4σ wide, like the peak window, so τ = 1.</p></div>
 </div>
 </div>
-<aside>[About 65 seconds]
+<aside>[About 40 seconds]
 
-To count a peak, we draw a peak window around it: mu plus or minus two sigma from the step 4 fit, which holds about 95 percent of the peak. On the next slides it’s the orange band. But not every event in that window belongs to the peak. The peak sits on a floor of other events, mostly Compton-scattered gammas, and some of them land inside the window too. So we use the baseline subtraction from Lecture 5.
+The TPR and FPR are both fractions of a peak’s events: the events that really come from that peak, like the signal-like events at 1592 keV, not the other events that happen to have similar energies. So first we count the peak. We take a window of mu plus or minus two sigma, the orange band on the next slides. But the window also contains other events, the floor, whose energies happen to fall in the same range. So, following Lecture 5, we subtract the floor using two baseline windows, four to six sigma away on each side: far enough that no peak events leak in, and one on each side so a sloped floor cancels out. Together they’re as wide as the peak window, so tau is one.
 
-We count events in a peak window, mu plus or minus two sigma from the step 4 fits, and in two baseline windows, four to six sigma away on each side. Beyond four sigma almost no peak events leak in. We use one window on each side because the floor usually slopes. If it rises to the right, the left window reads too low and the right window too high, by the same amount, so together they give exactly the floor under the peak. With only one side, we’d subtract too little or too much. Together the two baselines are as wide as the peak window, so tau is one.
-
-The efficiency is then: events that pass in the peak minus those that pass in the baseline, divided by the same difference before the cut.</aside>
+The efficiency is the net events that pass, divided by the net events before the cut.</aside>
 </section>
 
 <section id="tpr">
@@ -170,11 +168,11 @@ That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 
 <tr><td>TPR (1592 keV, A)</td><td class="num">1.00</td><td class="num">0.97 – 1.03</td><td class="num">0</td></tr>
 <tr><td>FPR (2103 keV, B)</td><td class="num">0.046</td><td class="num">0.019 – 0.073</td><td class="num">0.020</td></tr>
 </table>
-<aside>[About 85 seconds]
+<aside>[About 55 seconds]
 
 The usual binomial error from Lecture 6 is the square root of epsilon times one minus epsilon, over n. At epsilon equal to one that is zero, which isn’t honest, and it ignores the noise in the baseline.
 
-So we used Monte Carlo error propagation, also from Lecture 6. We can’t repeat the experiment, so we let the computer pretend to. We don’t rerun any models: we take our four counts, the passing and failing events in the peak window and in the baselines, and treat each one as a Poisson count, which a repeat would wobble by about its square root. For the TPR those are 72 passing and 2 failing in the peak window, and 7 and 2 in the baselines. We use passing and failing rather than totals, because the passing events are part of the totals: these four groups don’t overlap, so each can be drawn on its own, and the totals are rebuilt by adding pass and fail. The computer draws 100,000 random sets of four counts with those averages, recomputes the efficiency for each set, and we keep the middle 68 percent of the answers. We use 68 percent because that’s what a plus-or-minus-one-sigma error bar means, so it matches every other error in our analysis. For the TPR that gives 0.97 to 1.03. The range goes above one, which a real efficiency can’t. Here’s why. The baselines are as wide as the peak window, so they tell us how many floor events fail the cut inside the window. The window holds those floor events plus the peak, so it should have at least as many failures as the baselines. Our real data has two and two: no peak events fail, so the TPR is exactly one. In some random redraws, the baselines get more failures than the window, by chance with such small counts, and the formula comes out above one. That’s just noise, not an efficiency above 100 percent.</aside>
+So we used Monte Carlo error propagation, from Lecture 6. We split the events into four groups that don’t overlap: pass and fail in the peak window, and pass and fail in the baselines. For the TPR that’s 72, 2, 7 and 2. The computer redraws each one as a Poisson count 100,000 times, recomputes the TPR each time, and we keep the middle 68 percent, the usual one-sigma range. That gives 0.97 to 1.03. It goes above one because the failing counts are tiny, about 2 each: in some redraws the baselines get more failures than the peak window just by chance. That’s noise, not an efficiency above 100 percent.</aside>
 </section>
 
 <section id="fpr">
@@ -228,25 +226,16 @@ We also checked whether the window size matters. With plus or minus 1.5, 2 and 3
 </table>
 </div>
 </div>
-<aside>[About 40 seconds]
+<aside>[About 70 seconds, including the hand-off]
 
 Repeating both measurements at every threshold from 0 to 0.99 gives a ROC curve built only from real data peaks, as in Lecture 3 and homework 2. The area under it is 0.98.
 
-Our cut, the red dot, sits right at the corner. The table shows why. Above 0.5 the FPR barely drops, it stays near 4 percent up to 0.9, but the TPR falls, to 77 percent at 0.9. Below 0.5 more background gets in with no gain in signal. So the lecture default is also a sensible choice for our data.</aside>
-</section>
-
-<section id="handoff" class="handoff">
-<p class="eyebrow">HAND-OFF</p>
-<h2>What the cut gives the rest of the analysis</h2>
-<div class="cards">
-<div class="card"><h3>Step 5: apply the cut</h3><p class="body">Keep score &gt; 0.5 in A, B, C and Target, then build the energy PDFs after the cut.</p></div>
-<div class="card"><h3>Step 6: efficiency correction</h3><p class="body">Signal efficiency ε = TPR = 1.00 ± 0.03. The cut removes about 95% of multi-site background (FPR = 0.046).</p></div>
-</div>
-<aside>[About 20 seconds]
+Each dot is one threshold, and the threshold itself isn’t on either axis: a stricter cut lets less of everything through, so raising it moves you down and to the left. Our cut, the red dot, sits right at the corner. The table, with the threshold increasing down the rows, shows why. Above 0.5 the FPR barely drops, it stays near 4 percent up to 0.9, but the TPR falls, to 77 percent at 0.9. Below 0.5 more background gets in with no gain in signal. So the lecture default is also a sensible choice for our data.
 
 So here is what I hand on. Step 5 applies the cut, score above 0.5, to all four samples and builds the PDFs. Step 6 uses the TPR, 1.00 plus or minus 0.03, as the signal efficiency. And the cut removes about 95 percent of multi-site background.
 
-Over to [Person 3] for the fit.</aside>
+Over to Jaisurya for the fit.</aside>
 </section>
+
 
 </body></html>
