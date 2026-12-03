@@ -1,0 +1,183 @@
+{
+  "inputs": {
+    "score_threshold": 0.5,
+    "tpr": 1.0,
+    "tpr_error": 0.0319,
+    "signal_mu_keV": 2038.385,
+    "signal_sigma_keV": 3.905,
+    "signal_sigma_total_err_keV": 0.595
+  },
+  "variations": [
+    {
+      "label": "Nominal (20 keV bins, passing events)",
+      "group": "nominal",
+      "theta_NLDBD": 4.884083482635112,
+      "interval_68": [
+        1.2984329870203677,
+        9.166118257877322
+      ],
+      "theta_A": 1334.166509992384,
+      "theta_B": 714.445431647724,
+      "theta_C": 920.398533147669
+    },
+    {
+      "label": "Bin width 5 keV",
+      "group": "binning",
+      "theta_NLDBD": 3.315665834739554,
+      "interval_68": [
+        0.3242368174906713,
+        7.048788118332375
+      ],
+      "theta_A": 1303.1147475711907,
+      "theta_B": 877.9544943919643,
+      "theta_C": 913.6620604835863
+    },
+    {
+      "label": "Bin width 10 keV",
+      "group": "binning",
+      "theta_NLDBD": 5.32970120365153,
+      "interval_68": [
+        2.208096791174549,
+        9.15735593231748
+      ],
+      "theta_A": 1321.6448542072756,
+      "theta_B": 825.451072463756,
+      "theta_C": 892.9560637623018
+    },
+    {
+      "label": "Bin width 40 keV",
+      "group": "binning",
+      "theta_NLDBD": 5.570297838436093,
+      "interval_68": [
+        0.5904271322209445,
+        11.201598263593045
+      ],
+      "theta_A": 1324.7877690395237,
+      "theta_B": 769.737346165883,
+      "theta_C": 915.7555658871463
+    },
+    {
+      "label": "Bin edges shifted by 5 keV",
+      "group": "binning",
+      "theta_NLDBD": 4.6373514435300915,
+      "interval_68": [
+        1.450530535164907,
+        8.514404676393639
+      ],
+      "theta_A": 1313.1727641117504,
+      "theta_B": 798.7888404657597,
+      "theta_C": 935.9117295088874
+    },
+    {
+      "label": "Bin edges shifted by 10 keV",
+      "group": "binning",
+      "theta_NLDBD": 5.518231437442266,
+      "interval_68": [
+        2.2754663551584735,
+        9.436961970192755
+      ],
+      "theta_A": 1307.0808636758302,
+      "theta_B": 861.3942695323371,
+      "theta_C": 913.942439420942
+    },
+    {
+      "label": "Bin edges shifted by 15 keV",
+      "group": "binning",
+      "theta_NLDBD": 3.17380905326973,
+      "interval_68": [
+        0.0,
+        7.276324268323883
+      ],
+      "theta_A": 1317.4190694767653,
+      "theta_B": 788.2459529526702,
+      "theta_C": 934.2476565258322
+    },
+    {
+      "label": "Template statistics (Barlow-Beeston)",
+      "group": "model",
+      "theta_NLDBD": 4.779726578846606,
+      "interval_68": [
+        0.9496373048792492,
+        9.23264623153213
+      ],
+      "theta_A": 1335.9370200113115,
+      "theta_B": 693.4876672151029,
+      "theta_C": 932.7984555768402
+    },
+    {
+      "label": "Template statistics, 5 keV bins",
+      "group": "model",
+      "theta_NLDBD": 2.3642008033740227,
+      "interval_68": [
+        0.0,
+        6.22451571088013
+      ],
+      "theta_A": 1311.9512092742816,
+      "theta_B": 785.3470640335677,
+      "theta_C": 965.5585629829217
+    },
+    {
+      "label": "Passing + failing events",
+      "group": "model",
+      "theta_NLDBD": 5.335711991061,
+      "interval_68": [
+        1.7715548467601494,
+        9.62654169241014
+      ],
+      "theta_A": 1324.7607455814723,
+      "theta_B": 837.4877808549417,
+      "theta_C": 860.9915567372826
+    },
+    {
+      "label": "Signal width +1 sigma (4.50 keV)",
+      "group": "signal",
+      "theta_NLDBD": 4.95936544938975,
+      "interval_68": [
+        1.340696624382294,
+        9.266860348647768
+      ],
+      "theta_A": 1334.1675971842546,
+      "theta_B": 714.6175255786205,
+      "theta_C": 920.0693916194983
+    },
+    {
+      "label": "Signal width -1 sigma (3.31 keV)",
+      "group": "signal",
+      "theta_NLDBD": 4.769121365074851,
+      "interval_68": [
+        1.233912405090309,
+        9.012044522364477
+      ],
+      "theta_A": 1334.1559113310582,
+      "theta_B": 714.1991902290624,
+      "theta_C": 920.9193268517721
+    },
+    {
+      "label": "No constraints on theta_A, theta_B",
+      "group": "model",
+      "theta_NLDBD": 4.8675663984993776,
+      "interval_68": [
+        1.2834616676359758,
+        9.148224436832436
+      ],
+      "theta_A": 1369.0585767608598,
+      "theta_B": 520.178124973398,
+      "theta_C": 923.7275873001162
+    }
+  ],
+  "binning_systematic": {
+    "values": [
+      4.88,
+      3.32,
+      5.33,
+      5.57,
+      4.64,
+      5.52,
+      3.17
+    ],
+    "std": 0.93,
+    "max_minus_min": 2.4
+  },
+  "largest_shift_other_variations": 2.52,
+  "nominal_half_width_68": 3.93
+}
