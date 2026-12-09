@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,caption,hyperref,fancyhdr,microtype,lmodern}
+\definecolor{navy}{HTML}{17334F}\definecolor{accent}{HTML}{A24D20}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy} DSC 291 $\vert$ Final Project}\rhead{\small\color{navy} MJD Data Analysis}\cfoot{\thepage\ / 10}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\captionsetup{font=small,labelfont=bf,hypcap=false}
+\newcommand{\sig}{\theta_{\mathrm{NLDBD}}}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#1\linewidth]{../results/#2}\captionof{figure}{#3}\end{center}}
+\newcommand{\sect}[1]{\section{\textcolor{navy}{#1}}}
+\begin{document}
+{\color{accent}\small UNIVERSITY OF CALIFORNIA SAN DIEGO \hfill DECEMBER 2026}\par\vspace{8pt}
+{\color{navy}\LARGE\bfseries Statistical Inference of a Rare Signal in Majorana Demonstrator Waveform Data\par}
+\vspace{8pt}{\large Abishek Mahesh, Jaisurya Sundarbabu, Nisaj Patel, Rudy Ramachandran\par}
+{\small DSC 291 --- Final Project \quad | \quad \href{https://github.com/Anirudh459/DSC_291_FINAL}{Project repository}}\par\vspace{6pt}\hrule\vspace{8pt}
+\textbf{Abstract.} We combine waveform classification and energy regression predictions to estimate a planted neutrinoless double-beta decay (NLDBD) signal in a mixture of detector events. Using independent calibration cohorts, we estimate classification efficiencies, construct a calibrated Gaussian signal model at the nominal energy of 2039 keV, and fit an extended binned Poisson likelihood with auxiliary constraints. The nominal maximum-likelihood estimate is $\hat\sig=4.88$ pre-cut events, corresponding to an integer estimate of five. The one-sided asymptotic 90\% upper limit is 10.50 events. A background-only ensemble of 300 pseudo-experiments gives a median expected upper limit of 4.68 events. The excess has a nominal local significance of 1.42 standard deviations, insufficient for a discovery claim. Alternative binning, template-statistics and pass/fail fits test dependence on modeling choices.
+\sect{Scientific objective and data}
+Neutrinoless double-beta decay is a hypothetical nuclear transition with a characteristic summed electron energy. For this exercise the signal is represented by a planted population near 2039 keV, rather than evidence of a new physical process in the actual experiment. The task is to infer the unknown integer yield using reconstructed energy and pulse-shape information, with background composition constrained by calibration data \cite{mjd,assignment}.
+
+The supplied predictions contain 35,000 waveform entries in original order. We use the classification row from Gradescope submission 444579448 and the energy row from submission 444397418. The combined array has shape $(2,35000)$. The cohort index arrays select the same waveform in both rows. There are no overlapping indices between cohorts, and the reconstructed energies are finite and nonnegative.
+\begin{center}\small\begin{tabular}{lrl}\toprule Cohort & Events & Role\\\midrule A & 12,000 & Signal-like calibration / mixture template\\ B & 12,000 & Background-like calibration / mixture template\\ C & 5,000 & Additional mixture template\\ Target & 3,026 & Observed mixture with unknown planted yield\\\bottomrule\end{tabular}\end{center}
+The nominal calibration estimates for the pre-cut mixture contributions are $\theta_A=1350\pm100$ and $\theta_B=770\pm270$. Neither $\theta_C$ nor $\sig$ is supplied. All four yields are inferred jointly; the auxiliary estimates are not fixed counts.
+\newpage
+\sect{Step 1: Reconstructed energy spectra}
+Energy histograms characterize the populations before a score selection is imposed. The energy predictions span 5.1--3214.3 keV; the two submitted energy rows have a correlation of 0.99977 and a median absolute difference of 1.05 keV. The analysis uses the selected regression row consistently rather than averaging models or reordering entries.
+\fig{0.60}{step1/spectra_counts.png}{Reconstructed spectra for the four cohorts before the classifier cut. The energy distributions differ in shape and relative line strengths.}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Cohort & $E<1000$ keV & 1000--2000 & 2000--2700 & $|E-2039|\leq10$ keV\\\midrule A &83.1\%&9.8\%&7.1\%&23\\ B&80.5\%&8.6\%&10.9\%&22\\ C&25.4\%&13.7\%&60.5\%&51\\ Target&64.8\%&12.2\%&22.8\%&22\\\bottomrule\end{tabular}\end{center}
+The table highlights the importance of C at high energies: it cannot be replaced by a simple rescaling of A or B. In particular, the 22 Target events in the 20-keV interval around the nominal signal energy are not a direct estimate of the planted yield. They contain an unknown mixture of background and signal, and reconstruction smears the signal across energy bins.
+
+The double-escape peak (DEP) near 1592 keV in A provides a signal-like control population; the single-escape peak (SEP) near 2103 keV in B provides a background-like control population. Local continuum subtraction is required because the peak windows are not pure labeled samples. The precise windows used for efficiencies are determined by the calibration in Step 4.
+\newpage
+\sect{Steps 2--3: Classification and baseline subtraction}
+We retain events with classifier score $s>0.5$, following the course default threshold. The threshold is not claimed to be globally optimal for sensitivity. For a peak with fitted centroid $\mu$ and width $\sigma$, define a central window $[\mu-2\sigma,\mu+2\sigma]$ and sidebands $[\mu-6\sigma,\mu-4\sigma]$ and $[\mu+4\sigma,\mu+6\sigma]$. The combined sideband width equals the central width. Assuming a locally flat continuum, the ratio of net peak counts after and before selection is
+\begin{equation} \widehat\epsilon=\frac{N_c-\tau B_c}{N-\tau B},\qquad \tau=\frac{w_{\rm peak}}{w_{\rm sidebands}}=1. \end{equation}
+Here $N,B$ denote central and sideband counts, and $N_c,B_c$ denote their passing subsets. The signal-like efficiency is estimated from the DEP and the background-like efficiency from the SEP.
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule Peak & $N$ & $B$ & $N_c$ & $B_c$ & Net before & Net after\\\midrule DEP (1592 keV)&74&9&72&7&65&65\\ SEP (2103 keV)&133&25&7&2&108&5\\\bottomrule\end{tabular}\end{center}
+\begin{align} \widehat{\mathrm{TPR}} &=65/65=1.000, & \sigma_{\rm MC}&=0.0319,\\ \widehat{\mathrm{FPR}} &=5/108=0.0463, & \sigma_{\rm MC}&=0.0275.\end{align}
+The uncertainty calculation samples the four disjoint pass/fail and peak/sideband counts with Poisson fluctuations, preserving the subset relationship. The resulting TPR interval (0.9701, 1.0317) is an interval for the raw subtraction estimator, not a physically allowed efficiency interval. In the likelihood, efficiency is bounded above by one. A bounded joint counting model would be a preferable refinement.
+\begin{center}\includegraphics[width=.49\linewidth]{../results/step2/peak_1592_before_after_cut.png}\hfill\includegraphics[width=.49\linewidth]{../results/step3/peak_2103_before_after_cut.png}\captionof{figure}{Signal-like DEP and background-like SEP before and after selection.}\end{center}
+The background-like peak rejection is approximately 95.4\%. These peak-level measurements characterize the classifier; they are not the survival fractions of the entire A and B cohorts, which include continuum events.
+\newpage
+\sect{Step 4: Calibration and signal response}
+Seven known gamma-ray and escape peaks are fitted using a Gaussian peak plus local continuum model. The nominal fit window is $\pm25$ keV. The reconstructed centroid and resolution estimates are summarized below.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Peak & True energy (keV)& Fitted centroid (keV)& Width (keV)\\\midrule Pb-212 &238.632&238.648&0.842\\ Tl-208&583.187&583.133&1.406\\ Bi-212&727.330&727.078&1.744\\ Tl-208&860.557&860.528&1.331\\ DEP&1592.513&1592.024&2.987\\ SEP&2103.512&2103.945&4.601\\ Tl-208&2614.511&2613.516&5.110\\\bottomrule\end{tabular}\end{center}
+We model the energy bias as $\mu(E)-E=p_0+p_1(E-2039)$, obtaining $p_0=-0.615\pm0.116$ keV and $p_1=-0.000356\pm0.000068$. The scale fit gives $\chi^2=6.02$ for five degrees of freedom ($p=0.3042$). The chosen linear resolution model is $\sigma(E)=0.41935+0.001709E$ (energies in keV). It gives $\chi^2=13.8$ for five degrees of freedom ($p=0.0169$), better than the tested square-root model but not a satisfactory fit at conventional significance levels.
+\fig{0.93}{step4/calibration_and_resolution.png}{Energy scale and resolution calibration from the seven peaks.}
+At 2039 keV the calibrated response is
+\[\mu_s=2038.385\pm0.116_{\rm stat}\pm0.132_{\rm syst},\qquad \sigma_s=3.905\pm0.127_{\rm stat}\pm0.581_{\rm syst}\quad\text{keV}.\]
+The systematic variations arise from changing the local peak-fit window. Several individual line fits show poor goodness of fit; consequently the Gaussian response is an approximation rather than a complete detector-response model.
+\newpage
+\sect{Step 5: Selected-event templates}
+The calibrated signal probability density is
+\begin{equation}g(E)=\frac{1}{\sqrt{2\pi}\sigma_s}\exp\left[-\frac{(E-\mu_s)^2}{2\sigma_s^2}\right].\end{equation}
+For bin edges $e_i,e_{i+1}$ we integrate the Gaussian, rather than evaluating it at the bin center: $g_i=\Phi((e_{i+1}-\mu_s)/\sigma_s)-\Phi((e_i-\mu_s)/\sigma_s)$. The nominal analysis uses 165 bins of width 20 keV over $[-40,3260]$ keV. Although coarse relative to the signal resolution, the integrated probabilities account for the shape within each bin. Binning sensitivity is evaluated later.
+\begin{center}\small\begin{tabular}{lrrr}\toprule Cohort & Before cut & After cut & Survival fraction\\\midrule A&12000&8987&0.74892\\ B&12000&1842&0.15350\\ C&5000&1575&0.31500\\ Target&3026&1401&0.46299\\\bottomrule\end{tabular}\end{center}
+For component $k\in\{A,B,C\}$, let $h_{ki}$ be the selected count in bin $i$, $M_k$ the total pre-cut calibration count, and $M_k^+$ the passing count. The conditional energy PDF is $p_{ki}=h_{ki}/M_k^+$ and the acceptance is $\epsilon_k=M_k^+/M_k$. Their product $\epsilon_kp_{ki}=h_{ki}/M_k$ is the expected contribution per pre-cut event. The signal acceptance is instead represented by the DEP-based TPR. The SEP-based FPR is a classifier diagnostic; it is not substituted for the full B acceptance.
+\fig{0.90}{step5/step5_pdfs.png}{Normalized energy templates for selected events and the signal response.}
+This construction ensures the fitted parameters refer to yields before selection. The nominal model treats finite calibration histograms as fixed; a template-statistics variation assesses the effect of relaxing this assumption.
+\newpage
+\sect{Step 6: Likelihood and parameter estimation}
+Let $n_i$ be the observed passing Target counts and $\eta$ the signal efficiency. With nonnegative pre-cut yields the expected passing counts are
+\begin{equation}\nu_i=\sum_{k=A,B,C}\theta_k\frac{h_{ki}}{M_k}+\sig\eta g_i.\end{equation}
+The extended binned Poisson likelihood incorporates independent Gaussian auxiliary constraints for A, B and the signal efficiency. Omitting parameter-independent constants, the minimized objective is
+\begin{align}
+-\log L ={}&\sum_i(\nu_i-n_i\log\nu_i)\nonumber\\
+&+\frac12\left(\frac{\theta_A-1350}{100}\right)^2+\frac12\left(\frac{\theta_B-770}{270}\right)^2\nonumber\\
+&+\frac12\left(\frac{\eta-1.000}{0.0319}\right)^2.
+\end{align}
+The implementation uses scaled parameters, L-BFGS-B minimization and multiple starting points for the nominal fit. The efficiency bound in the implementation is $0.3\leq\eta\leq1$; the lower bound is far from the nominal auxiliary estimate. No exact constraint is imposed on the sum of the pre-cut yields.
+\begin{center}\small\begin{tabular}{lrr}\toprule Parameter & Maximum-likelihood estimate & Posterior mean $\pm$ SD\\\midrule $\theta_A$&1334.17&$1335.18\pm59.29$\\ $\theta_B$&714.45&$712.77\pm230.75$\\ $\theta_C$&920.40&$924.22\pm86.46$\\ $\sig$&4.88&$6.48\pm3.88$\\ $\eta$&1.00&$0.97\pm0.02$\\\bottomrule\end{tabular}\end{center}
+\fig{0.92}{step6/slide_fit_top.png}{Nominal mixture fit to the selected Target histogram.}
+The inferred sum of pre-cut yields is 2973.9, compared with 3026 observed pre-cut events. This difference is allowed by the extended selected-event model. The passing-plus-failing fit provides a cross-check using the full observed sample. The fitted A and B contributions remain compatible with their auxiliary estimates, while C absorbs the independently shaped high-energy component.
+\newpage
+\sect{Step 6 continued: Inference and model validation}
+The nominal profile likelihood gives a 68\% interval of $[1.30,9.17]$ events for the signal yield using the $-2\Delta\log L=1$ convention. Comparing the best fit with a signal-free fit gives $q_0\simeq2.00$ and a nominal local significance $Z\simeq\sqrt{q_0}=1.42$. This is a low-significance excess, not a discovery.
+
+A Bayesian cross-check uses the same likelihood with flat parameter priors over the implemented allowed domain. Adaptive Metropolis sampling gives a signal posterior mean of $6.48\pm3.88$ events and an acceptance rate of 25.2\%. The posterior mean is not the maximum-likelihood estimate; the nonnegative boundary and posterior shape can shift the mean upward. The repository does not provide multiple-chain convergence or effective sample-size diagnostics, so this cross-check is interpreted cautiously. The reported limit in Step 7 remains frequentist.
+\fig{0.76}{step6/slide_gof.png}{Goodness-of-fit check using simulated datasets and the Poisson deviance.}
+For goodness of fit we use the Poisson deviance
+\[D=2\sum_i\left[\nu_i-n_i+n_i\log(n_i/\nu_i)\right],\]
+with the logarithmic term defined as zero for empty bins. The observed deviance is 132.3. In 300 Poisson pseudo-datasets generated from the nominal fit and refitted with the same model, the fraction with deviance at least this large is 0.62. This conditional simulation check finds no obvious global discrepancy, but it cannot establish the correctness of the signal-region model or validate all nuisance assumptions.
+
+The model is useful because it combines energy-shape information, auxiliary constraints and selection efficiencies without treating the number of events in a narrow window as a pure signal count. Nevertheless the small yield and the boundary at zero make asymptotic inference approximate.
+\newpage
+\sect{Step 7: One-sided 90\% upper confidence limit}
+Define the profile likelihood ratio for a trial pre-cut signal yield $s$ by
+\begin{equation}q(s)=-2\log\frac{L(s,\widehat{\widehat{\boldsymbol\psi}}(s))}{L(\hat s,\hat{\boldsymbol\psi})},\end{equation}
+where $\boldsymbol\psi=(\theta_A,\theta_B,\theta_C,\eta)$ contains the nuisance parameters. At each fixed $s$, the nuisance parameters are refitted subject to the same bounds and constraints as the nominal fit. The upper endpoint is found on the high-yield side of the maximum-likelihood estimate.
+
+For the one-sided asymptotic 90\% convention we solve
+\[q(s_{90})=[\Phi^{-1}(0.90)]^2=1.642374.\]
+The calculation brackets the crossing and uses bisection. The numerical solution is $s_{90}=10.5036$ events with $q(s_{90})\simeq1.64232$. The observed limit is therefore \textbf{10.50 pre-cut events}.
+\fig{0.84}{step7/profile_likelihood.png}{Profile likelihood scan with the one-sided threshold and upper endpoint. The best fit lies near 4.88 events.}
+The frequentist interpretation is a nominal coverage statement about repeated realizations under the assumed statistical procedure. It does not assign a 90\% posterior probability to the true yield being below 10.50. This is an asymptotic one-sided endpoint, not an exact Neyman interval or a Bayesian credible interval. In particular, a few signal events and nuisance parameters near boundaries can invalidate the Gaussian approximation. Coverage calibration would require simulated ensembles at several true signal strengths, with a specified treatment of auxiliary measurements.
+\newpage
+\sect{Step 8: Expected experimental sensitivity}
+Sensitivity is defined here as the median one-sided 90\% upper limit expected under a background-only hypothesis, $\sig=0$. We first refit the actual histogram with signal fixed to zero, obtaining $\theta_A=1331.15$, $\theta_B=711.01$ and $\theta_C=946.10$. These fitted values define a conditional plug-in background model.
+
+For each of 300 pseudo-experiments, independent bin counts are drawn from $n_i^{(j)}\sim\mathrm{Poisson}(\nu_i^{(0)})$. We then fit the full model (allowing a nonnegative signal), profile the nuisance parameters, and compute an upper endpoint using exactly the same procedure as Step 7. The random seed is 291. We report the median and the 16th and 84th percentiles of the ensemble.
+\begin{center}\small\begin{tabular}{lr}\toprule Quantity & Pre-cut events\\\midrule Expected median upper limit & 4.68\\ 16th percentile & 2.38\\ 84th percentile & 9.10\\ Observed upper limit & 10.50\\\bottomrule\end{tabular}\end{center}
+\fig{0.82}{step8/sensitivity.png}{Distribution of upper limits from background-only pseudo-experiments. The shaded range represents the central 68\% of expected limits.}
+The observed upper limit exceeds the median expected limit by a factor of about 2.24. This is a weaker observed constraint than typically expected without signal, consistent with a positive signal-like excess. An upward background fluctuation can produce the same effect; the difference is not itself a detection statistic. The simulation fixes the calibration templates and auxiliary measurements, so it estimates conditional expected sensitivity and does not demonstrate exact coverage or include every systematic uncertainty.
+\newpage
+\sect{Robustness, limitations and conclusion}
+The group tests several departures from the nominal model using the same input predictions. These are sensitivity checks on the fitted yield, not independent measurements to be averaged or a complete systematic-error budget.
+\begin{center}\small\begin{tabular}{lr}\toprule Variation & Fitted signal yield\\\midrule Nominal 20 keV passing-only fit &4.88\\ 5 / 10 / 40 keV bins &3.32 / 5.33 / 5.57\\ Edges shifted by 5 / 10 / 15 keV &4.64 / 5.52 / 3.17\\ Template statistics (Barlow--Beeston lite) &4.78\\ Template statistics, 5 keV bins &2.36\\ Passing and failing events &5.34\\ Signal width $+1\sigma$ / $-1\sigma$ &4.96 / 4.77\\ Without A and B auxiliary constraints &4.87\\\bottomrule\end{tabular}\end{center}
+\fig{0.53}{step6/robustness.png}{Variation of the signal estimate and nominal profile intervals across alternative models.}
+The nominal statistical interval is wider than the observed binning shifts, but the latter are non-negligible. Calibration model inadequacy, finite template statistics, the boundary efficiency estimate, coarse bins and the conditional simulation convention limit the precision of the result. Future refinements include a joint peak/sideband likelihood, improved energy-response models, pass/fail inference, and Monte Carlo coverage calibration.
+
+\textbf{Conclusion.} We report a nominal pre-cut NLDBD estimate of \textbf{4.88 events} (integer estimate: five), a one-sided 90\% upper limit of \textbf{10.50 events}, and a median expected sensitivity of \textbf{4.68 events}. These results are consistent with a small excess but not a discovery. The complete analysis is organized by task in the linked project repository.
+\begin{thebibliography}{9}\small
+\bibitem{assignment} DSC 291, \emph{Final Project Description}, course-provided specification, 2026.
+\bibitem{mjd} Majorana Demonstrator data release paper, \href{https://arxiv.org/abs/2308.10856}{arXiv:2308.10856} (2023), referenced by the course specification.
+\end{thebibliography}
+\end{document}

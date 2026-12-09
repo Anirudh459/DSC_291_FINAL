@@ -1,0 +1,13 @@
+{
+  "best_fit_before_cut": {
+    "theta_A": 1334.166519095049,
+    "theta_B": 714.4462619502405,
+    "theta_C": 920.398485949161,
+    "theta_NLDBD": 4.884088567133901,
+    "TPR": 1.0
+  },
+  "upper_limit_90": 10.503595403071401,
+  "critical_q": 1.642374415149816,
+  "q_at_limit": 1.642319824652077,
+  "method": "One-sided asymptotic profile likelihood; fixed templates"
+}

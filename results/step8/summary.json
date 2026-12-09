@@ -1,0 +1,17 @@
+{
+  "toys": 300,
+  "seed": 291,
+  "sensitivity_90": 4.6789845681528455,
+  "expected_band_68": [
+    2.376573486328125,
+    9.100651502764894
+  ],
+  "background_only_fit": {
+    "theta_A": 1331.152033845554,
+    "theta_B": 711.0112335695453,
+    "theta_C": 946.1035105082416,
+    "theta_NLDBD": 0.0,
+    "TPR": 1.0
+  },
+  "method": "Conditional plug-in Poisson pseudo-experiments; fixed auxiliary constraints and templates; same asymptotic limit as step 7"
+}
