@@ -1,27 +1,33 @@
-"""Step 6 robustness: does theta_NLDBD depend on how we set up the fit?
+'''
+Step 6 robustness checks: does the signal result (theta_NLDBD) change when we
+set up the fit differently?
 
-Run from the repo root (after step6_fit.py):
-    python3 src/step6_robustness.py          # about 1-2 minutes
+Each check changes ONE choice of the main fit and refits. The main fit uses
+20 keV bins, only the events that pass the cut, A/B/C histograms treated as
+exact, the signal width from step 4, and calibration constraints on theta_A
+and theta_B. The checks are:
+    bin widths of 5, 10 and 40 keV       (the signal's sigma is 3.9 keV, so 20 keV bins put it in 2 bins)
+    bin edges shifted by 5, 10 and 15 keV (same 20 keV width, different bin boundaries)
+    allowing for the limited number of events in the A/B/C histograms
+        ("Barlow-Beeston-lite"), with 20 keV and 5 keV bins
+    fitting the Target events that pass AND fail the cut together
+    the signal width moved up and down by its total error from step 4
+    no calibration constraints on theta_A and theta_B
+The spread of theta_NLDBD over the binning checks is quoted as a systematic error.
 
-Reads:
-    results/combined_predictions.npy, final_data/final_cohort_indices.npz   (via load_samples())
-    results/step4/summary.json   signal mean and width (and their errors)
-    results/step6/summary.json   score cut, TPR and its error used by the nominal fit
+How to run it (from the repo root, after step6_fit.py; takes about 1-2 minutes):
+    python3 src/step6_robustness.py
 
-Writes (results/step6/):
-    robustness.json   best fit and 68% profile interval of theta_NLDBD (plus theta_A, B, C) per variation
-    robustness.png    the same as a chart, nominal fit shaded
+Input files:
+    results/combined_predictions.npy     our classifier score and predicted energy for every event
+    final_data/final_cohort_indices.npz  which events belong to samples A, B, C and Target
+    results/step4/summary.json           the signal peak's centre and width, and their errors
+    results/step6/summary.json           the score cut, TPR and TPR error that the main fit used
 
-Each variation changes ONE choice of the nominal fit (20 keV bins, passing events only, A/B/C
-templates treated as exact, signal width from step 4, calibration constraints on theta_A and theta_B):
-  * bin width 5, 10, 40 keV            (the signal's sigma is 3.9 keV; 20 keV bins put it in 2 bins)
-  * bin edges shifted by 5, 10, 15 keV  (same 20 keV width, different bin boundaries)
-  * template statistics (Barlow-Beeston-lite), at 20 and 5 keV
-  * passing + failing Target events fitted together
-  * signal width sigma +- its total error from step 4
-  * no calibration constraints on theta_A and theta_B
-The spread over the binning variations is quoted as a systematic uncertainty on theta_NLDBD.
-"""
+Output files (in results/step6/):
+    robustness.json   for every check: the best fit and 68% interval of theta_NLDBD, plus theta_A, B and C
+    robustness.png    the same as a chart, with the main fit's interval shaded
+'''
 import json
 
 import matplotlib
@@ -34,6 +40,7 @@ from data import RESULTS, load_samples
 
 OUT = RESULTS / "step6"
 samples = load_samples()
+# signal peak from step 4, and the inputs the main step 6 fit used
 with open(RESULTS / "step4" / "summary.json") as f:
     sig = json.load(f)["signal_pdf"]
 with open(OUT / "summary.json") as f:
@@ -42,10 +49,25 @@ with open(OUT / "summary.json") as f:
 THR = nominal_inputs["score_threshold"]
 TPR, TPR_ERR = nominal_inputs["tpr"], nominal_inputs["tpr_error"]
 MU, SIGMA = sig["mu_2039_keV"], sig["sigma_2039_keV"]
+# total error on the signal width = sqrt(statistical^2 + systematic^2)
 SIGMA_ERR = float(np.hypot(sig["sigma_2039_err"], sig["sigma_2039_syst"]))
 
 
 def run(label, group, bin_width=20, offset=0.0, sigma=SIGMA, **options):
+    '''
+    Refit Target with one choice changed, and report the result.
+
+    Input:
+        label: a name for this check, shown in the printout and on the chart
+        group: "nominal", "binning", "model" or "signal" (which kind of check it is)
+        bin_width: width of the energy bins, in keV
+        offset: how far to shift the bin edges, in keV
+        sigma: width of the signal peak, in keV
+        **options: the model's optional extras (bb, use_fail, use_priors), see nldbd_fit.py
+    Output:
+        a dictionary with the best-fit theta_NLDBD, its 68% interval, and theta_A, theta_B and theta_C
+    '''
+    # build the model with this check's choices, fit it, and get the 68% interval
     model = nf.Model(samples, THR, MU, sigma, TPR, TPR_ERR, bin_width=bin_width,
                      low=-40 + offset, high=3260 + offset, **options)
     best, value = nf.fit(model)
@@ -58,6 +80,7 @@ def run(label, group, bin_width=20, offset=0.0, sigma=SIGMA, **options):
     return row
 
 
+# the main fit first, then each check
 rows = [run("Nominal (20 keV bins, passing events)", "nominal")]
 for w in [5, 10, 40]:
     rows.append(run(f"Bin width {w} keV", "binning", bin_width=w))
@@ -71,8 +94,11 @@ rows.append(run(f"Signal width -1 sigma ({SIGMA - SIGMA_ERR:.2f} keV)", "signal"
 rows.append(run("No constraints on theta_A, theta_B", "model", use_priors=False))
 
 nominal = rows[0]
+# theta_NLDBD from the main fit and every binning check: their spread is the binning systematic
 binning = [r["theta_NLDBD"] for r in rows if r["group"] in ("nominal", "binning")]
+# the other checks: we report the largest shift from the main fit
 others = [r for r in rows if r["group"] not in ("nominal", "binning")]
+# statistical error of the main fit = half the width of its 68% interval
 nominal_err = (nominal["interval_68"][1] - nominal["interval_68"][0]) / 2
 summary = {
     "inputs": {"score_threshold": THR, "tpr": TPR, "tpr_error": TPR_ERR, "signal_mu_keV": MU,
@@ -87,9 +113,7 @@ summary = {
 with open(OUT / "robustness.json", "w") as f:
     json.dump(summary, f, indent=2)
 
-# ---------------------------------------------------------------------------
-# Figure: one row per variation, best fit and 68% profile interval
-# ---------------------------------------------------------------------------
+# chart: one row per check, with its best fit and 68% interval; the main fit's interval is shaded blue
 fig, ax = plt.subplots(figsize=(9.6, 7.2))
 ypos = np.arange(len(rows))[::-1]
 lo, hi = nominal["interval_68"]
@@ -105,6 +129,7 @@ ax.set_yticklabels([r["label"] for r in rows], fontsize=14)
 ax.tick_params(axis="x", labelsize=13)
 ax.set_xlabel("theta_NLDBD (events before the cut)", fontsize=14)
 ax.set_xlim(0, max(r["interval_68"][1] for r in rows) + 1.5)
+# remove the top and right borders, and add light vertical grid lines
 for side in ["top", "right"]:
     ax.spines[side].set_visible(False)
 ax.grid(axis="x", color="#e6e6e6")
