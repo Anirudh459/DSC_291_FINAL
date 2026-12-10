@@ -17,13 +17,13 @@ The nominal score cut is `score > 0.5`. Limits use a one-sided asymptotic profil
 ## Repository layout
 
 - `docs/project_description.md`: assignment requirements.
-- `midterm_predictions/` and `final_data/`: provided predictions and cohort indices (check course data-sharing rules before making the repo public).
+- `midterm_predictions/` and `final_data/`: provided predictions and cohort indices.
 - `src/`: analysis code for steps 1–8 and robustness checks.
 - `results/`: generated plots, arrays and JSON summaries.
 - `presentation/`: individual and combined presentation files.
 - `report/main.tex` and `report/main.pdf`: editable LaTeX and compiled ten-page report.
 
-Prediction row 0 comes from Gradescope submission 444579448; row 1 comes from 444397418. The original waveform order is retained in `results/combined_predictions.npy`.
+Prediction rows 0 and 1 come from two separate Gradescope submissions. The original waveform order is retained in `results/combined_predictions.npy`.
 
 ## Reproduce the analysis
 
@@ -49,7 +49,7 @@ python src/step7_upper_limit.py
 python src/step8_sensitivity.py --toys 300 --seed 291
 ```
 
-The explicit Step 5 and Step 6 arguments record the nominal configuration shown in the presentation. If calibration results are changed, update these arguments and rerun downstream steps consistently. The provided Step 7/8 scripts read the saved Step 2 TPR and Step 5 templates and were rerun against the December 3 repository snapshot. Steps 1–6 results in this release are the existing group outputs, not newly regenerated outputs.
+If calibration results are changed, update these arguments and rerun downstream steps consistently.
 
 ## Report
 
@@ -61,4 +61,4 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The report contains the fit, limit, sensitivity, calibration details and limitations. Review the report as a group before submitting it to Gradescope.
+The report contains the fit, limit, sensitivity, calibration details and limitations.

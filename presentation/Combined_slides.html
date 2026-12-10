@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>DSC 291 Final – Full presentation (P1–P4)</title>
-<!-- Combined deck: P1–P4 slides in order. Built from P1_slides.html … P4_slides.html; edit those and rebuild. Speaker notes are in each <aside>. -->
+<!-- Combined deck: P1–P4 slides in order. Built from P1_slides.html … P4_slides.html; edit those and rebuild. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
 * { margin: 0 }
@@ -80,9 +80,6 @@ td.num, th.num { text-align: right }
 <h1>What a 2039 keV signal looks like in our data</h1>
 <p class="lede">Steps 1 and 4: energy spectra and the signal PDF</p>
 <p class="note">Nisaj Patel · Majorana Demonstrator neutrinoless double-beta decay search</p>
-<aside>[About 10 seconds]
-
-Hi, I’m Nisaj. I’ll cover steps 1 and 4 of our analysis: what our energy spectra look like, and what a neutrinoless double-beta decay signal would look like in the energies our regression model predicts.</aside>
 </section>
 
 <section id="p1-motivation">
@@ -94,15 +91,6 @@ Hi, I’m Nisaj. I’ll cover steps 1 and 4 of our analysis: what our energy spe
 <div class="card"><h3>Backgrounds differ</h3><p class="body">Gamma rays Compton-scatter at several spots: multi-site, and spread over all energies.</p></div>
 </div>
 <p class="lede closing">The score separates single-site from multi-site. <b>My part is the energy:</b> where a 2039 keV peak lands in our reconstructed energy, and how wide it is.</p>
-<aside>[About 45 seconds]
-
-Neutrinoless double-beta decay in germanium-76 would send out two electrons that together always carry the same energy, the Q-value: 2039 kilo-electron-volts, or keV. So a signal shows up as one narrow peak at 2039 keV.
-
-Those electrons stop within about a millimetre, so the whole event happens in one spot. We call that a single-site event.
-
-Most backgrounds are gamma rays. They Compton-scatter at several places in the crystal, so they are multi-site, and they are spread out over all energies.
-
-So two things separate signal from background: the score from our classifier, which says single-site or multi-site, and the energy. My part is the energy: what our spectra look like, and exactly where, and how wide, a 2039 keV peak would be in the energies our regression model predicts.</aside>
 </section>
 
 <section id="p1-data">
@@ -124,13 +112,6 @@ So two things separate signal from background: the score from our classifier, wh
 <p class="note">Each histogram scaled to unit area, so it is a binned PDF. Dotted lines: 583, 1592, 2039, 2103, 2614 keV.</p>
 </div>
 </div>
-<aside>[About 50 seconds]
-
-We combined the score from our classification submission with the energy from our regression submission. The cohort file lists which events belong to each sample, and we used it to split them into four: A and B with 12,000 events each, C with 5,000, and Target with about 3,000.
-
-We checked the energies first: nothing missing or negative, and they agree with the second energy row to about 1 keV.
-
-This figure uses only the energies our regression model predicted; the classifier score isn’t used until the cut in step 2. Each spectrum is scaled to unit area, so each one is a binned PDF. A and B share the same low-energy gamma lines. C is dominated by a broad continuum between 2000 and 2700 keV. Target looks like a mix of the three, and that is exactly what the fit in step 6 uses.</aside>
 </section>
 
 <section id="p1-rulers">
@@ -146,13 +127,6 @@ This figure uses only the energies our regression model predicted; the classifie
 </table>
 </div>
 <p class="note" style="margin-top:32px">1592 and 2103 keV serve as signal and background stand-ins. Exact energies of the other lines: standard decay tables.</p>
-<aside>[About 45 seconds]
-
-To learn how our energy model behaves, we need calibration peaks: lines whose true energy we know from physics. They come from the thorium decay chain, the radioactive source used to calibrate the detector, which is why A, B and C are full of them.
-
-2614 keV, from thallium-208, is the parent line. When that gamma makes an electron–positron pair, the positron annihilates into two 511 keV photons. If one escapes, we see 2103 keV: the single-escape peak, which is multi-site. If both escape, we see 1592 keV: the double-escape peak, which is single-site, just like our signal.
-
-Lecture 3 uses these two as stand-ins for signal and background, and steps 2 and 3 use them to measure the cut efficiencies. The four low-energy lines anchor the bottom of the energy range.</aside>
 </section>
 
 <section id="p1-fits">
@@ -160,15 +134,6 @@ Lecture 3 uses these two as stand-ins for signal and background, and steps 2 and
 <h2>Each line: a Gaussian on a sloped background</h2>
 <p class="note" style="margin-top:16px">Binned Poisson likelihood, minimised with iminuit. 1592 keV in A only, 2103 keV in B only, other lines in A + B + C.</p>
 <img src="../results/step4/peak_fits.png" alt="Seven peak fits, each a Gaussian plus linear background, at 239, 583, 727, 861, 1592, 2103 and 2614 keV, with fitted mu and sigma in each title" style="width:1500px;height:656px;object-fit:contain;background:#FFFFFF;border-radius:8px;margin-top:24px;align-self:center">
-<aside>[About 55 seconds]
-
-For each line, we take the energies our regression model predicted and histogram only those within 25 keV of the line’s true energy, in 1 keV bins. So the y-axis in every panel is counts per 1 keV bin. Each panel has its own scale, because the lines have very different numbers of events: about a thousand per bin at 239 keV, but only about ten at 1592.
-
-A peak never sits on zero. Underneath it is a floor of other events, mostly gammas that Compton-scattered, and across the window that floor usually tilts a little. So we fit a Gaussian for the peak plus a sloped straight line for the floor. If we forced the floor flat, the Gaussian would shift and widen to make up for it. We use the binned Poisson likelihood from Lecture 10, minimised with iminuit. The 1592 keV line is fit only in A and 2103 keV only in B, matching the project description; the other lines use A, B and C together for more events.
-
-Each fit gives us two numbers: the centre, mu, and the width, sigma.
-
-The biggest peaks have small p-values. With a thousand or more events, small departures from a perfect Gaussian show up, like the narrow spike on top of the 2614 keV peak. I’ll come back to what that means in a moment.</aside>
 </section>
 
 <section id="p1-interpolate">
@@ -192,13 +157,6 @@ The biggest peaks have small p-values. With a thousand or more events, small dep
 </div>
 </div>
 </div>
-<aside>[About 60 seconds]
-
-There is no known line at 2039 keV. And we don’t use Target to set the signal shape: Target is where we’re looking for the signal, so using it would be circular. So we interpolate from the lines we do have.
-
-Both panels plot one of the two fit numbers against each line’s true energy. On the left, the y-axis is the fitted centre minus the true energy: how far off our regressor reads. We plot the difference, not mu itself, so that offsets of a fraction of a keV are visible. Our regressor reads slightly low, and more so at higher energy. A straight line fits this well, chi-squared 6 for 5 degrees of freedom. Read at 2039, it says a true 2039 keV event lands at 2038.4 keV.
-
-On the right, the y-axis is the fitted sigma: how wide each peak is, in keV. The widths grow almost in proportion to energy. We also tried the square-root form that is standard for germanium detectors, where the width comes from electronic noise and charge statistics. It fits badly, chi-squared 80 against 14 for the straight line. That tells us most of our spread comes from the neural-network regressor, not from the detector itself. Read at 2039: sigma is 3.9 keV.</aside>
 </section>
 
 <section id="p1-signal">
@@ -220,15 +178,6 @@ On the right, the y-axis is the fitted sigma: how wide each peak is, in keV. The
 <p class="note">The 2614 keV peak is a narrow spike on a wider body, so its width depends on the window. Half the spread: 0.58 keV systematic.</p>
 </div>
 </div>
-<aside>[About 75 seconds, including the hand-off]
-
-So our signal PDF is a Gaussian centred at 2038.4 keV with a sigma of 3.9 keV. Here it is in red on Target’s spectrum near 2039 keV, all scores, no cut. The y-axis is counts per 2 keV bin. The red curve is scaled to 20 example events. That number was chosen only so the curve, about four counts per bin at its top, is about as tall as Target’s background and easy to compare. It is not a measurement, and nothing is fitted here.
-
-One honest caveat. Each calibration fit used a window of plus or minus 25 keV around the line, and that size was a choice. If we refit with windows of plus or minus 15, 25 and 40 keV, the centre barely moves, but the width at 2039 goes from 3.2 to 4.4 keV. That is because of the spike on the 2614 keV peak: a narrow window sees only the spike, a wide one sees the whole body. Half the spread gives a systematic error of 0.58 keV on sigma, about four times the statistical error.
-
-So here is what I hand on. Steps 2 and 3 get the 1592 and 2103 keV windows, mu plus or minus two sigma from these fits, to measure the true and false positive rates. Steps 5 to 7 get the signal PDF, and will rerun the limit with sigma at 3.3 and 4.5 keV to see whether the width uncertainty matters.
-
-With that, over to Anirudh for the score cut.</aside>
 </section>
 
 <!-- ===== P2_slides.html ===== -->
@@ -237,9 +186,6 @@ With that, over to Anirudh for the score cut.</aside>
 <h1>How well does our score cut work?</h1>
 <p class="lede">Steps 2 and 3: true positive rate, false positive rate and the ROC curve</p>
 <p class="note">Anirudh Ramachandran · Majorana Demonstrator neutrinoless double-beta decay search</p>
-<aside>[About 10 seconds]
-
-Thanks, Nisaj. I’m Anirudh. I’ll cover steps 2 and 3: we choose a score cut, then measure how much signal it keeps and how much background it lets through, using the two peaks you just saw.</aside>
 </section>
 
 <section id="p2-cut">
@@ -251,11 +197,6 @@ Thanks, Nisaj. I’m Anirudh. I’ll cover steps 2 and 3: we choose a score cut,
 <div class="card"><h3>FPR</h3><p class="body">Share of multi-site events that pass. Measured on the 2103 keV peak in B.</p></div>
 </div>
 <p class="lede closing">Real data has no labels, so we measure on peaks whose event type we know.</p>
-<aside>[About 40 seconds]
-
-Our classifier gives every event a score, and we keep events with a score above a threshold. We use 0.5, the default cut in Lecture 3 and homework 2. The lectures give no rule for choosing a different one, so we kept it, and the ROC curve later shows it sits in a good spot.
-
-Then we need two numbers. The true positive rate: how many single-site, signal-like events pass. We measure it on the 1592 keV peak in A, and it becomes the signal efficiency in the fit. And the false positive rate: how many multi-site, background-like events pass, measured on the 2103 keV peak in B. Real data has no labels, so these known peaks are our labels.</aside>
 </section>
 
 <section id="p2-method">
@@ -277,11 +218,6 @@ Then we need two numbers. The true positive rate: how many single-site, signal-l
 <p class="note">Beyond 4σ only 0.006% of the peak leaks in. Two sides cancel a sloped floor. Together they are 4σ wide, like the peak window, so τ = 1.</p></div>
 </div>
 </div>
-<aside>[About 40 seconds]
-
-The TPR and FPR are both fractions of a peak’s events: the events that really come from that peak, like the signal-like events at 1592 keV, not the other events that happen to have similar energies. So first we count the peak. We take a window of mu plus or minus two sigma, the orange band on the next slides. But the window also contains other events, the floor, whose energies happen to fall in the same range. So, following Lecture 5, we subtract the floor using two baseline windows, four to six sigma away on each side: far enough that no peak events leak in, and one on each side so a sloped floor cancels out. Together they’re as wide as the peak window, so tau is one.
-
-The efficiency is the net events that pass, divided by the net events before the cut.</aside>
 </section>
 
 <section id="p2-tpr">
@@ -305,13 +241,6 @@ The efficiency is the net events that pass, divided by the net events before the
 </div>
 </div>
 </div>
-<aside>[About 40 seconds]
-
-Here is the 1592 keV peak in A: blue before the cut, orange after. They almost lie on top of each other.
-
-In the peak window 74 events, and 72 pass. In the baseline windows 9 events, and 7 pass. So the TPR is 72 minus 7 over 74 minus 9: 65 over 65, exactly one. Every net peak event passes.
-
-That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 net events, so we need an honest error bar.</aside>
 </section>
 
 <section id="p2-errors">
@@ -326,11 +255,6 @@ That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 
 <tr><td>TPR (1592 keV, A)</td><td class="num">1.00</td><td class="num">0.97 – 1.03</td><td class="num">0</td></tr>
 <tr><td>FPR (2103 keV, B)</td><td class="num">0.046</td><td class="num">0.019 – 0.073</td><td class="num">0.020</td></tr>
 </table>
-<aside>[About 55 seconds]
-
-The usual binomial error from Lecture 6 is the square root of epsilon times one minus epsilon, over n. At epsilon equal to one that is zero, which isn’t honest, and it ignores the noise in the baseline.
-
-So we used Monte Carlo error propagation, from Lecture 6. We split the events into four groups that don’t overlap: pass and fail in the peak window, and pass and fail in the baselines. For the TPR that’s 72, 2, 7 and 2. The computer redraws each one as a Poisson count 100,000 times, recomputes the TPR each time, and we keep the middle 68 percent, the usual one-sigma range. That gives 0.97 to 1.03. It goes above one because the failing counts are tiny, about 2 each: in some redraws the baselines get more failures than the peak window just by chance. That’s noise, not an efficiency above 100 percent.</aside>
 </section>
 
 <section id="p2-fpr">
@@ -356,13 +280,6 @@ So we used Monte Carlo error propagation, from Lecture 6. We split the events in
 <p class="note">Half the spread, 0.004, is far below the 0.028 statistical error, so no systematic is added.</p>
 </div>
 </div>
-<aside>[About 50 seconds]
-
-Now the 2103 keV peak in B. Blue is before the cut, orange after: the peak almost disappears.
-
-Of 133 events in the peak window only 7 pass, and 2 of 25 pass in the baselines. So the FPR is 5 over 108, about 4.6 percent. Its error comes from the same Monte Carlo, this time redrawing 7 passing and 126 failing events in the peak window, and 2 and 23 in the baselines. The spread of the 100,000 FPR values is about 2.8 percent.
-
-We also checked whether the window size matters. With plus or minus 1.5, 2 and 3 sigma, the FPR moves between 3.8 and 4.6 percent. Half that spread is 0.4 percent, much smaller than the statistical error, so we don’t add a systematic.</aside>
 </section>
 
 <section id="p2-roc">
@@ -384,15 +301,6 @@ We also checked whether the window size matters. With plus or minus 1.5, 2 and 3
 </table>
 </div>
 </div>
-<aside>[About 70 seconds, including the hand-off]
-
-Repeating both measurements at every threshold from 0 to 0.99 gives a ROC curve built only from real data peaks, as in Lecture 3 and homework 2. The area under it is 0.98.
-
-Each dot is one threshold, and the threshold itself isn’t on either axis: a stricter cut lets less of everything through, so raising it moves you down and to the left. Our cut, the red dot, sits right at the corner. The table, with the threshold increasing down the rows, shows why. Above 0.5 the FPR barely drops, it stays near 4 percent up to 0.9, but the TPR falls, to 77 percent at 0.9. Below 0.5 more background gets in with no gain in signal. So the lecture default is also a sensible choice for our data.
-
-So here is what I hand on. Step 5 applies the cut, score above 0.5, to all four samples and builds the PDFs. Step 6 uses the TPR, 1.00 plus or minus 0.03, as the signal efficiency. And the cut removes about 95 percent of multi-site background.
-
-Over to Jaisurya for the fit.</aside>
 </section>
 
 <!-- ===== P3_slides.html ===== -->
@@ -401,9 +309,6 @@ Over to Jaisurya for the fit.</aside>
 <h1>From the cut to the fit</h1>
 <p class="lede">Step 5: energy PDFs after the cut · Step 6: fitting Target</p>
 <p class="note">Jaisurya Sundarbabu · Majorana Demonstrator neutrinoless double-beta decay search</p>
-<aside>[About 10 seconds]
-
-Thanks, Anirudh. I’m Jaisurya. I’ll take the cut we just chose, apply it to all four samples, build the shapes for our fit, and then fit Target to find how many signal events it holds.</aside>
 </section>
 
 <section id="p3-pdfs">
@@ -417,15 +322,6 @@ Thanks, Anirudh. I’m Jaisurya. I’ll take the cut we just chose, apply it to 
 </div>
 <img src="../results/step5/step5_pdfs.png" alt="Left: energy PDFs of A, B and C after the score cut on a log scale, with C dominating 1800 to 2500 keV. Right: Target after the cut from 1700 to 2500 keV with error bars, and a 10-event signal shape at 2038 keV in red." style="width:1360px;height:503px;object-fit:contain;background:#FFFFFF;border-radius:8px;margin-top:28px;align-self:center">
 <p class="note" style="margin-top:12px;align-self:center">20 keV bins. PDF = passing events per bin ÷ all passing events. Red: the signal shape for 10 events, to show its size.</p>
-<aside>[About 50 seconds]
-
-We apply the same cut, score above 0.5, to A, B, C and Target. The top row is the fraction of each sample that passes. A keeps 75 percent, because it is mostly single-site. B keeps only 15 percent, because it is mostly multi-site. C keeps about a third. These are not the TPR and FPR: those were for two peaks, and these are for whole samples at every energy.
-
-On the left are the energy PDFs of the events that pass. A and B share the low-energy lines, and C dominates between 1800 and 2500 keV. So near 2039 keV, the background left after the cut comes mostly from C.
-
-On the right is Target after the cut, with the shape that 10 signal events would make. With 20 keV bins, a signal would show up as a small excess in two bins.
-
-Step 6 fits Target with these shapes. Dividing each sample’s passing counts by its total before the cut builds the pass fraction into the fit, so the fitted thetas count events before the cut.</aside>
 </section>
 
 <section id="p3-model">
@@ -438,15 +334,6 @@ Step 6 fits Target with these shapes. Dividing each sample’s passing counts by
 <div class="card"><h3>Binned Poisson likelihood</h3><p class="body">165 bins of 20 keV. Maximise ∏ Poisson(n<sub>i</sub> | ν<sub>i</sub>) over the θ’s.</p></div>
 <div class="card"><h3>Constrained vs free</h3><p class="body">Gaussian constraints: θ<sub>A</sub> = 1350 ± 100, θ<sub>B</sub> = 770 ± 270, TPR = 1.00 ± 0.03.<br>Free: θ<sub>C</sub> and θ<sub>NLDBD</sub> ≥ 0.</p></div>
 </div>
-<aside>[About 50 seconds]
-
-Step 6 asks: how much of each ingredient is in Target? We model the expected number of Target events in every energy bin as A plus B plus C plus a signal, each scaled by a theta.
-
-The key detail is how we scale. For each sample we take the number of its events that pass the cut in that bin, and divide by ALL its events, passing or not. That ratio is the pass fraction times the PDF. So the thetas we fit are counts BEFORE the cut, which is what the project asks for, and the cut efficiency is built in automatically. The signal is the Gaussian from step 4, and it passes the cut at the TPR from step 2.
-
-We fit by maximum likelihood: in each 20 keV bin the observed count is Poisson around the expectation.
-
-We don't fit blind. The project gives calibration estimates for theta A and theta B, and step 2 measured the TPR, so those enter as Gaussian constraints: the fit can move them, but pays a penalty for straying outside their errors. Theta C and the signal are free; the signal is required to be zero or more.</aside>
 </section>
 
 <section id="p3-fit">
@@ -458,13 +345,6 @@ We don't fit blind. The project gives calibration estimates for theta A and thet
 <div class="stat" style="flex:1"><p class="label">Observed after the cut</p><p class="big">1,401</p><p class="note">Target events passing the score cut</p></div>
 <div class="stat" style="flex:1"><p class="label">Goodness of fit</p><p class="big">p = 0.62</p><p class="note">deviance 132 for 165 bins, vs 300 pseudo-datasets</p></div>
 </div>
-<aside>[About 45 seconds]
-
-Here is the best fit. Black points are Target after the cut, red is the total model, and the coloured lines are the components. On the left, the full range: A, in blue, carries the low-energy lines; C, in orange, carries the shoulder from 1800 to 2500 keV; B, in green, is small because the cut removed most of it.
-
-On the right is the region around 2039 keV. The purple bump at 2039 is the fitted signal: a handful of events in two bins.
-
-Two checks that the fit is sensible. The fitted components add up to 1,404 events after the cut, against 1,401 observed. And the goodness of fit: we drew 300 pseudo-datasets from the best fit, refitted each, and compared their Poisson deviance to ours. Ours sits in the middle, p = 0.62. We used pseudo-datasets because many bins hold only a few events, so a chi-squared table would not be valid.</aside>
 </section>
 
 <section id="p3-result">
@@ -484,13 +364,6 @@ Two checks that the fit is sensible. The fitted components add up to 1,404 event
 <p class="note">Posterior mean of θ<sub>NLDBD</sub>: 6.5 ± 3.9 (pushed up because the posterior is cut off at zero).</p>
 </div>
 </div>
-<aside>[About 60 seconds]
-
-This is the number step 6 is about. The best fit is 4.9 signal events before the cut. Because the TPR is 1, that's also 4.9 after the cut.
-
-To get its uncertainty we use the profile likelihood, on the left. For each possible value of theta NLDBD we refit all the other parameters, and plot how much worse the fit gets. Where the curve rises by 1, that's the 68% interval: 1.3 to 9.2 events. At zero signal the curve is at 2, so zero is 1.4 sigma away: not significant. That's why step 7 sets an upper limit rather than claiming a discovery.
-
-On the right are all four thetas. Theta A and theta B land right on their calibration estimates, and theta C comes out at about 920. Their errors come from the Bayesian posterior, which we sampled with MCMC. The posterior mean for the signal is a bit higher, 6.5, because it's cut off at zero and skewed, so we quote the best fit.</aside>
 </section>
 
 <section id="p3-robustness">
@@ -504,17 +377,6 @@ On the right are all four thetas. Theta A and theta B land right on their calibr
 <p class="note">Template statistics, passing + failing events, signal width ±1σ, no A/B constraints: each shifts θ<sub>NLDBD</sub> by ≤ 0.5 at 20 keV bins.</p>
 </div>
 </div>
-<aside>[About 50 seconds]
-
-Any fit involves choices, so we redid it twelve more ways, changing one choice at a time. Each row is the best fit and its 68% interval; the blue band is our nominal interval.
-
-The biggest effect is binning. Our 20 keV bins put the signal into only two bins, so we tried 5, 10 and 40 keV bins, and shifted the bin edges. The result moves between about 3 and 5.6, a spread of 0.9 events. We quote that as a systematic.
-
-We also tested things the nominal fit ignores. The A, B and C templates come from a limited number of events, so we added a Barlow–Beeston term for their statistical noise. We fitted the events that fail the cut together with those that pass. We moved the signal width by one sigma, and we dropped the calibration constraints. None of these moves the answer by more than half an event.
-
-Everything stays well inside the statistical error of about 4 events, so the result is driven by the data near 2039 keV, not by our choices.
-
-So step 6 gives 4.9 signal events, plus 4.3 or minus 3.6 statistical, plus or minus 0.9 from binning. That's only 1.4 sigma from zero, so step 7 uses this same likelihood to set a 90% upper limit, and step 8 works out our sensitivity. Over to Abishek.</aside>
 </section>
 
 <!-- ===== P4_slides.html ===== -->

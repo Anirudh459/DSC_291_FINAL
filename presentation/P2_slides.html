@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>DSC 291 Final – The score cut: TPR, FPR and ROC (Person 2)</title>
-<!-- Person 2 slides (steps 2 and 3). Same style as P1_slides.html. Figures load from ../results/; speaker notes are in each <aside> and in P2_script.md. -->
+<!-- Person 2 slides (steps 2 and 3). Same style as P1_slides.html. Figures load from ../results/. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
 * { margin: 0 }
@@ -79,9 +79,6 @@ td.num, th.num { text-align: right }
 <h1>How well does our score cut work?</h1>
 <p class="lede">Steps 2 and 3: true positive rate, false positive rate and the ROC curve</p>
 <p class="note">Anirudh Ramachandran · Majorana Demonstrator neutrinoless double-beta decay search</p>
-<aside>[About 10 seconds]
-
-Thanks, Nisaj. I’m Anirudh. I’ll cover steps 2 and 3: we choose a score cut, then measure how much signal it keeps and how much background it lets through, using the two peaks you just saw.</aside>
 </section>
 
 <section id="cut">
@@ -93,11 +90,6 @@ Thanks, Nisaj. I’m Anirudh. I’ll cover steps 2 and 3: we choose a score cut,
 <div class="card"><h3>FPR</h3><p class="body">Share of multi-site events that pass. Measured on the 2103 keV peak in B.</p></div>
 </div>
 <p class="lede closing">Real data has no labels, so we measure on peaks whose event type we know.</p>
-<aside>[About 40 seconds]
-
-Our classifier gives every event a score, and we keep events with a score above a threshold. We use 0.5, the default cut in Lecture 3 and homework 2. The lectures give no rule for choosing a different one, so we kept it, and the ROC curve later shows it sits in a good spot.
-
-Then we need two numbers. The true positive rate: how many single-site, signal-like events pass. We measure it on the 1592 keV peak in A, and it becomes the signal efficiency in the fit. And the false positive rate: how many multi-site, background-like events pass, measured on the 2103 keV peak in B. Real data has no labels, so these known peaks are our labels.</aside>
 </section>
 
 <section id="method">
@@ -119,11 +111,6 @@ Then we need two numbers. The true positive rate: how many single-site, signal-l
 <p class="note">Beyond 4σ only 0.006% of the peak leaks in. Two sides cancel a sloped floor. Together they are 4σ wide, like the peak window, so τ = 1.</p></div>
 </div>
 </div>
-<aside>[About 40 seconds]
-
-The TPR and FPR are both fractions of a peak’s events: the events that really come from that peak, like the signal-like events at 1592 keV, not the other events that happen to have similar energies. So first we count the peak. We take a window of mu plus or minus two sigma, the orange band on the next slides. But the window also contains other events, the floor, whose energies happen to fall in the same range. So, following Lecture 5, we subtract the floor using two baseline windows, four to six sigma away on each side: far enough that no peak events leak in, and one on each side so a sloped floor cancels out. Together they’re as wide as the peak window, so tau is one.
-
-The efficiency is the net events that pass, divided by the net events before the cut.</aside>
 </section>
 
 <section id="tpr">
@@ -147,13 +134,6 @@ The efficiency is the net events that pass, divided by the net events before the
 </div>
 </div>
 </div>
-<aside>[About 40 seconds]
-
-Here is the 1592 keV peak in A: blue before the cut, orange after. They almost lie on top of each other.
-
-In the peak window 74 events, and 72 pass. In the baseline windows 9 events, and 7 pass. So the TPR is 72 minus 7 over 74 minus 9: 65 over 65, exactly one. Every net peak event passes.
-
-That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 net events, so we need an honest error bar.</aside>
 </section>
 
 <section id="errors">
@@ -168,11 +148,6 @@ That doesn’t mean the true efficiency is exactly 100 percent. We only have 65 
 <tr><td>TPR (1592 keV, A)</td><td class="num">1.00</td><td class="num">0.97 – 1.03</td><td class="num">0</td></tr>
 <tr><td>FPR (2103 keV, B)</td><td class="num">0.046</td><td class="num">0.019 – 0.073</td><td class="num">0.020</td></tr>
 </table>
-<aside>[About 55 seconds]
-
-The usual binomial error from Lecture 6 is the square root of epsilon times one minus epsilon, over n. At epsilon equal to one that is zero, which isn’t honest, and it ignores the noise in the baseline.
-
-So we used Monte Carlo error propagation, from Lecture 6. We split the events into four groups that don’t overlap: pass and fail in the peak window, and pass and fail in the baselines. For the TPR that’s 72, 2, 7 and 2. The computer redraws each one as a Poisson count 100,000 times, recomputes the TPR each time, and we keep the middle 68 percent, the usual one-sigma range. That gives 0.97 to 1.03. It goes above one because the failing counts are tiny, about 2 each: in some redraws the baselines get more failures than the peak window just by chance. That’s noise, not an efficiency above 100 percent.</aside>
 </section>
 
 <section id="fpr">
@@ -198,13 +173,6 @@ So we used Monte Carlo error propagation, from Lecture 6. We split the events in
 <p class="note">Half the spread, 0.004, is far below the 0.028 statistical error, so no systematic is added.</p>
 </div>
 </div>
-<aside>[About 50 seconds]
-
-Now the 2103 keV peak in B. Blue is before the cut, orange after: the peak almost disappears.
-
-Of 133 events in the peak window only 7 pass, and 2 of 25 pass in the baselines. So the FPR is 5 over 108, about 4.6 percent. Its error comes from the same Monte Carlo, this time redrawing 7 passing and 126 failing events in the peak window, and 2 and 23 in the baselines. The spread of the 100,000 FPR values is about 2.8 percent.
-
-We also checked whether the window size matters. With plus or minus 1.5, 2 and 3 sigma, the FPR moves between 3.8 and 4.6 percent. Half that spread is 0.4 percent, much smaller than the statistical error, so we don’t add a systematic.</aside>
 </section>
 
 <section id="roc">
@@ -226,15 +194,6 @@ We also checked whether the window size matters. With plus or minus 1.5, 2 and 3
 </table>
 </div>
 </div>
-<aside>[About 70 seconds, including the hand-off]
-
-Repeating both measurements at every threshold from 0 to 0.99 gives a ROC curve built only from real data peaks, as in Lecture 3 and homework 2. The area under it is 0.98.
-
-Each dot is one threshold, and the threshold itself isn’t on either axis: a stricter cut lets less of everything through, so raising it moves you down and to the left. Our cut, the red dot, sits right at the corner. The table, with the threshold increasing down the rows, shows why. Above 0.5 the FPR barely drops, it stays near 4 percent up to 0.9, but the TPR falls, to 77 percent at 0.9. Below 0.5 more background gets in with no gain in signal. So the lecture default is also a sensible choice for our data.
-
-So here is what I hand on. Step 5 applies the cut, score above 0.5, to all four samples and builds the PDFs. Step 6 uses the TPR, 1.00 plus or minus 0.03, as the signal efficiency. And the cut removes about 95 percent of multi-site background.
-
-Over to Jaisurya for the fit.</aside>
 </section>
 
 

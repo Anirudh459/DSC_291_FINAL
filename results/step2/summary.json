@@ -17,7 +17,7 @@
     "tau": 1.0
   },
   "threshold": 0.5,
-  "threshold_source": "Lecture3 p. 27 / HW2 Problem 2 Part 2 default cut; score > threshold passes",
+  "threshold_source": "standard default cut; score > threshold passes",
   "counts_at_threshold": {
     "N": 74,
     "B": 9,

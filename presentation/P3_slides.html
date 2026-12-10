@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>DSC 291 Final – PDFs after the cut and the fit (Person 3)</title>
-<!-- Person 3 slides (step 5 now; step 6 to be added). Same style as P1/P2. Figures load from ../results/; speaker notes are in each <aside> and in P3_script.md. -->
+<!-- Person 3 slides (steps 5 and 6). Same style as P1/P2. Figures load from ../results/. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
 * { margin: 0 }
@@ -79,9 +79,6 @@ td.num, th.num { text-align: right }
 <h1>From the cut to the fit</h1>
 <p class="lede">Step 5: energy PDFs after the cut · Step 6: fitting Target</p>
 <p class="note">Jaisurya Sundarbabu · Majorana Demonstrator neutrinoless double-beta decay search</p>
-<aside>[About 10 seconds]
-
-Thanks, [Person 2]. I’m Jaisurya. I’ll take the cut we just chose, apply it to all four samples, build the shapes for our fit, and then fit Target to find how many signal events it holds.</aside>
 </section>
 
 <section id="pdfs">
@@ -95,15 +92,6 @@ Thanks, [Person 2]. I’m Jaisurya. I’ll take the cut we just chose, apply it 
 </div>
 <img src="../results/step5/step5_pdfs.png" alt="Left: energy PDFs of A, B and C after the score cut on a log scale, with C dominating 1800 to 2500 keV. Right: Target after the cut from 1700 to 2500 keV with error bars, and a 10-event signal shape at 2038 keV in red." style="width:1360px;height:503px;object-fit:contain;background:#FFFFFF;border-radius:8px;margin-top:28px;align-self:center">
 <p class="note" style="margin-top:12px;align-self:center">20 keV bins. PDF = passing events per bin ÷ all passing events. Red: the signal shape for 10 events, to show its size.</p>
-<aside>[About 50 seconds]
-
-We apply the same cut, score above 0.5, to A, B, C and Target. The top row is the fraction of each sample that passes. A keeps 75 percent, because it is mostly single-site. B keeps only 15 percent, because it is mostly multi-site. C keeps about a third. These are not the TPR and FPR: those were for two peaks, and these are for whole samples at every energy.
-
-On the left are the energy PDFs of the events that pass. A and B share the low-energy lines, and C dominates between 1800 and 2500 keV. So near 2039 keV, the background left after the cut comes mostly from C.
-
-On the right is Target after the cut, with the shape that 10 signal events would make. With 20 keV bins, a signal would show up as a small excess in two bins.
-
-Step 6 fits Target with these shapes. Dividing each sample’s passing counts by its total before the cut builds the pass fraction into the fit, so the fitted thetas count events before the cut.</aside>
 </section>
 
 <section id="model">
@@ -116,15 +104,6 @@ Step 6 fits Target with these shapes. Dividing each sample’s passing counts by
 <div class="card"><h3>Binned Poisson likelihood</h3><p class="body">165 bins of 20 keV. Maximise ∏ Poisson(n<sub>i</sub> | ν<sub>i</sub>) over the θ’s.</p></div>
 <div class="card"><h3>Constrained vs free</h3><p class="body">Gaussian constraints: θ<sub>A</sub> = 1350 ± 100, θ<sub>B</sub> = 770 ± 270, TPR = 1.00 ± 0.03.<br>Free: θ<sub>C</sub> and θ<sub>NLDBD</sub> ≥ 0.</p></div>
 </div>
-<aside>[About 50 seconds]
-
-Step 6 asks: how much of each ingredient is in Target? We model the expected number of Target events in every energy bin as A plus B plus C plus a signal, each scaled by a theta.
-
-The key detail is how we scale. For each sample we take the number of its events that pass the cut in that bin, and divide by ALL its events, passing or not. That ratio is the pass fraction times the PDF. So the thetas we fit are counts BEFORE the cut, which is what the project asks for, and the cut efficiency is built in automatically. The signal is the Gaussian from step 4, and it passes the cut at the TPR from step 2.
-
-We fit by maximum likelihood: in each 20 keV bin the observed count is Poisson around the expectation.
-
-We don't fit blind. The project gives calibration estimates for theta A and theta B, and step 2 measured the TPR, so those enter as Gaussian constraints: the fit can move them, but pays a penalty for straying outside their errors. Theta C and the signal are free; the signal is required to be zero or more.</aside>
 </section>
 
 <section id="fit">
@@ -136,13 +115,6 @@ We don't fit blind. The project gives calibration estimates for theta A and thet
 <div class="stat" style="flex:1"><p class="label">Observed after the cut</p><p class="big">1,401</p><p class="note">Target events passing the score cut</p></div>
 <div class="stat" style="flex:1"><p class="label">Goodness of fit</p><p class="big">p = 0.62</p><p class="note">deviance 132 for 165 bins, vs 300 pseudo-datasets</p></div>
 </div>
-<aside>[About 45 seconds]
-
-Here is the best fit. Black points are Target after the cut, red is the total model, and the coloured lines are the components. On the left, the full range: A, in blue, carries the low-energy lines; C, in orange, carries the shoulder from 1800 to 2500 keV; B, in green, is small because the cut removed most of it.
-
-On the right is the region around 2039 keV. The purple bump at 2039 is the fitted signal: a handful of events in two bins.
-
-Two checks that the fit is sensible. The fitted components add up to 1,404 events after the cut, against 1,401 observed. And the goodness of fit: we drew 300 pseudo-datasets from the best fit, refitted each, and compared their Poisson deviance to ours. Ours sits in the middle, p = 0.62. We used pseudo-datasets because many bins hold only a few events, so a chi-squared table would not be valid.</aside>
 </section>
 
 <section id="result">
@@ -162,13 +134,6 @@ Two checks that the fit is sensible. The fitted components add up to 1,404 event
 <p class="note">Posterior mean of θ<sub>NLDBD</sub>: 6.5 ± 3.9 (pushed up because the posterior is cut off at zero).</p>
 </div>
 </div>
-<aside>[About 60 seconds]
-
-This is the number step 6 is about. The best fit is 4.9 signal events before the cut. Because the TPR is 1, that's also 4.9 after the cut.
-
-To get its uncertainty we use the profile likelihood, on the left. For each possible value of theta NLDBD we refit all the other parameters, and plot how much worse the fit gets. Where the curve rises by 1, that's the 68% interval: 1.3 to 9.2 events. At zero signal the curve is at 2, so zero is 1.4 sigma away: not significant. That's why step 7 sets an upper limit rather than claiming a discovery.
-
-On the right are all four thetas. Theta A and theta B land right on their calibration estimates, and theta C comes out at about 920. Their errors come from the Bayesian posterior, which we sampled with MCMC. The posterior mean for the signal is a bit higher, 6.5, because it's cut off at zero and skewed, so we quote the best fit.</aside>
 </section>
 
 <section id="robustness">
@@ -182,17 +147,6 @@ On the right are all four thetas. Theta A and theta B land right on their calibr
 <p class="note">Template statistics, passing + failing events, signal width ±1σ, no A/B constraints: each shifts θ<sub>NLDBD</sub> by ≤ 0.5 at 20 keV bins.</p>
 </div>
 </div>
-<aside>[About 50 seconds]
-
-Any fit involves choices, so we redid it twelve more ways, changing one choice at a time. Each row is the best fit and its 68% interval; the blue band is our nominal interval.
-
-The biggest effect is binning. Our 20 keV bins put the signal into only two bins, so we tried 5, 10 and 40 keV bins, and shifted the bin edges. The result moves between about 3 and 5.6, a spread of 0.9 events. We quote that as a systematic.
-
-We also tested things the nominal fit ignores. The A, B and C templates come from a limited number of events, so we added a Barlow–Beeston term for their statistical noise. We fitted the events that fail the cut together with those that pass. We moved the signal width by one sigma, and we dropped the calibration constraints. None of these moves the answer by more than half an event.
-
-Everything stays well inside the statistical error of about 4 events, so the result is driven by the data near 2039 keV, not by our choices.
-
-So step 6 gives 4.9 signal events, plus 4.3 or minus 3.6 statistical, plus or minus 0.9 from binning. That's only 1.4 sigma from zero, so step 7 uses this same likelihood to set a 90% upper limit, and step 8 works out our sensitivity. Over to Abishek.</aside>
 </section>
 
 </body></html>
