@@ -4,20 +4,24 @@
 \definecolor{navy}{HTML}{17334F}\definecolor{accent}{HTML}{A24D20}
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
 \pagestyle{fancy}\fancyhf{}\lhead{\small\color{navy} DSC 291 $\vert$ Final Project}\rhead{\small\color{navy} MJD Data Analysis}\cfoot{\thepage\ / 10}\setlength{\headheight}{15pt}
+\fancypagestyle{first}{\fancyhf{}\cfoot{\thepage\ / 10}\renewcommand{\headrulewidth}{0pt}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\captionsetup{font=small,labelfont=bf,hypcap=false}
 \newcommand{\sig}{\theta_{\mathrm{NLDBD}}}
 \newcommand{\fig}[3]{\begin{center}\includegraphics[width=#1\linewidth]{../results/#2}\captionof{figure}{#3}\end{center}}
 \newcommand{\sect}[1]{\section{\textcolor{navy}{#1}}}
 \begin{document}
-{\color{accent}\small UNIVERSITY OF CALIFORNIA SAN DIEGO \hfill DECEMBER 2026}\par\vspace{8pt}
-{\color{navy}\LARGE\bfseries Statistical Inference of a Rare Signal in Majorana Demonstrator Waveform Data\par}
-\vspace{8pt}{\large Abishek Mahesh, Jaisurya Sundarbabu, Nisaj Patel, Rudy Ramachandran\par}
-{\small DSC 291 --- Final Project \quad | \quad Project repository: \href{https://github.com/Anirudh459/DSC_291_FINAL}{\texttt{github.com/Anirudh459/DSC\_291\_FINAL}}}\par\vspace{6pt}\hrule\vspace{8pt}
+\thispagestyle{first}
+\begin{center}
+{\Large\bfseries Statistical Inference of a Rare Signal in Majorana Demonstrator Waveform Data\par}\vspace{6pt}
+{Abishek Mahesh, Jaisurya Sundarbabu, Nisaj Patel, Rudy Ramachandran\par}\vspace{2pt}
+{\small DSC 291 Final Project, UC San Diego, December 2026\par}
+{\small Project repository: \href{https://github.com/Anirudh459/DSC_291_FINAL}{\texttt{github.com/Anirudh459/DSC\_291\_FINAL}}\par}
+\end{center}
 \textbf{Abstract.} We combine waveform classification and energy regression predictions to estimate a planted neutrinoless double-beta decay (NLDBD) signal in a mixture of detector events. Using independent calibration cohorts, we estimate classification efficiencies, construct a calibrated Gaussian signal model at the nominal energy of 2039 keV, and fit an extended binned Poisson likelihood with auxiliary constraints. Our maximum-likelihood estimate is $\hat\sig=4.88^{+4.29}_{-3.58}\,(\mathrm{stat})\pm0.9\,(\mathrm{syst})$ pre-cut events, or about five events. The one-sided asymptotic 90\% upper limit is 10.50 events. A background-only ensemble of 300 pseudo-experiments gives a median expected upper limit of 4.68 events. The excess has a local significance of 1.42 standard deviations, too small to claim a discovery. We also refit with different binning, template-statistics and pass/fail choices to see how much the result depends on them.
 \sect{Scientific objective and data}
 Neutrinoless double-beta decay of $^{76}$Ge would emit two electrons that share the full decay energy, $Q_{\beta\beta}=2039$ keV, so a signal is a narrow peak at 2039 keV. The electrons stop within about a millimetre, so the signal is \emph{single-site}; most backgrounds are Compton-scattering gamma rays and are \emph{multi-site}, which shows in the pulse shape our classifier learns. In this project the signal events near 2039 keV were planted in the data, so finding them is not evidence of real NLDBD. The task is to infer the unknown integer yield using reconstructed energy and pulse-shape information, with background composition constrained by calibration data \cite{mjd,assignment}.
 
-The supplied predictions contain 35,000 waveform entries in original order. We use the classification row from Gradescope submission 444579448 and the energy row from submission 444397418. The classifier is a fully connected network on 144 shape features (aligned rising edge and decay-tail averages, min--max normalised) with validation ROC AUC 0.94. The regressor converts pulse height to keV with gradient-boosted corrections (cross-validated RMSE 12.5 keV, dominated by a few outliers; peaks are much narrower, Step 4). The combined array has shape $(2,35000)$. The cohort index arrays select the same waveform in both rows. There are no overlapping indices between cohorts, and the reconstructed energies are finite and nonnegative.
+The supplied predictions contain 35,000 waveform entries in original order. We use the classification row and the energy row from two separate submissions. The classifier is a fully connected network on 144 shape features (aligned rising edge and decay-tail averages, min--max normalised) with validation ROC AUC 0.94. The regressor converts pulse height to keV with gradient-boosted corrections (cross-validated RMSE 12.5 keV, dominated by a few outliers; peaks are much narrower, Step 4). The combined array has shape $(2,35000)$. The cohort index arrays select the same waveform in both rows. There are no overlapping indices between cohorts, and the reconstructed energies are finite and nonnegative.
 \begin{center}\small\begin{tabular}{lrl}\toprule Cohort & Events & Role\\\midrule A & 12,000 & Signal-like calibration / mixture template\\ B & 12,000 & Background-like calibration / mixture template\\ C & 5,000 & Additional mixture template\\ Target & 3,026 & Observed mixture with unknown planted yield\\\bottomrule\end{tabular}\end{center}
 The nominal calibration estimates for the pre-cut mixture contributions are $\theta_A=1350\pm100$ and $\theta_B=770\pm270$. Neither $\theta_C$ nor $\sig$ is supplied. All four yields are inferred jointly; the auxiliary estimates are not fixed counts.
 \newpage
